@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" fill="none">
+  <rect width="600" height="280" rx="24" fill="#F3F8F3"/>
+  <path d="M0 229c82-38 145-38 226-9 71 25 139 25 218-10 64-28 109-29 156-14v84H0v-51Z" fill="#CDE8D2"/>
+  <path d="M0 252c92-25 164-26 244-6 81 20 152 13 223-9 53-16 88-19 133-9" stroke="#166534" stroke-opacity=".4" stroke-width="2"/>
+  <circle cx="416" cy="118" r="86" fill="#FFF" stroke="#166534" stroke-opacity=".22" stroke-width="2"/>
+  <circle cx="416" cy="118" r="60" stroke="#38A9E8" stroke-opacity=".48" stroke-width="2"/>
+  <circle cx="416" cy="118" r="32" stroke="#38A9E8" stroke-opacity=".48" stroke-width="2"/>
+  <path d="M416 32v172M330 118h172M355 57l122 122M477 57 355 179" stroke="#166534" stroke-opacity=".12"/>
+  <path d="M416 118 474 72" stroke="#35B96F" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="416" cy="118" r="5" fill="#166534"/>
+  <circle cx="471" cy="76" r="9" fill="#F04452" stroke="#FFF" stroke-width="4"/>
+  <circle cx="367" cy="155" r="7" fill="#FFD600" stroke="#FFF" stroke-width="3"/>
+  <circle cx="440" cy="161" r="6" fill="#38A9E8" stroke="#FFF" stroke-width="3"/>
+  <g transform="translate(82 82)" stroke="#166534" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 28v91M30 119h40M38 31h24M50 31V9"/>
+    <path d="M50 9c-25-25-55 4-28 22M50 9c25-25 55 4 28 22" stroke="#38A9E8" stroke-width="4"/>
+    <path d="M38 67h24M42 83h16" stroke="#FFD600" stroke-width="6"/>
+  </g>
+  <rect x="35" y="24" width="170" height="30" rx="15" fill="#166534"/>
+  <circle cx="52" cy="39" r="5" fill="#F04452"/>
+  <text x="66" y="44" fill="#FFF" font-family="DM Sans, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">EVENT RADAR · DEMO</text>
+  <rect x="323" y="218" width="231" height="34" rx="17" fill="#FFF" stroke="#166534" stroke-opacity=".18"/>
+  <text x="340" y="240" fill="#252525" font-family="DM Sans, Arial, sans-serif" font-size="12" font-weight="700">Local scenario alerts · not live dispatch</text>
+</svg>

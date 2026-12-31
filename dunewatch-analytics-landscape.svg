@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="480" y1="0" x2="480" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#102B26"/>
+      <stop offset="1" stop-color="#20573C"/>
+    </linearGradient>
+    <linearGradient id="dune" x1="500" y1="135" x2="500" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD600" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#FF6FAE" stop-opacity=".26"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="360" rx="28" fill="url(#sky)"/>
+  <circle cx="776" cy="91" r="44" fill="#FFD600" fill-opacity=".92"/>
+  <circle cx="776" cy="91" r="61" stroke="#FFD600" stroke-opacity=".28" stroke-width="2"/>
+  <path d="M0 225C134 157 238 167 352 217c132 59 221 52 340-3 100-47 169-53 268-23v169H0V225Z" fill="#28754E"/>
+  <path d="M0 269c130-57 232-62 369-17 132 43 231 43 354-10 87-37 156-37 237-5v123H0V269Z" fill="url(#dune)"/>
+  <path d="M0 299c156-44 257-43 399-10 152 36 246 30 366-9 73-24 130-24 195-7" stroke="#FFF" stroke-opacity=".38" stroke-width="2"/>
+  <path d="M54 209 193 156l126 69 151-56 147 61 120-50 120 37" stroke="#38A9E8" stroke-opacity=".65" stroke-width="2" stroke-dasharray="7 8"/>
+  <path d="m193 156 126 69 151-56 147 61" stroke="#FFD600" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#FFF">
+    <circle cx="54" cy="209" r="6"/><circle cx="193" cy="156" r="6"/><circle cx="319" cy="225" r="6"/>
+    <circle cx="470" cy="169" r="6"/><circle cx="617" cy="230" r="6"/><circle cx="737" cy="180" r="6"/>
+    <circle cx="857" cy="217" r="6"/>
+  </g>
+  <g fill="#FF6FAE" stroke="#102B26" stroke-width="4">
+    <circle cx="319" cy="225" r="11"/><circle cx="617" cy="230" r="11"/>
+  </g>
+  <g stroke="#FFF" stroke-opacity=".25">
+    <path d="M0 70h960M0 120h960M0 170h960"/>
+    <path d="M120 0v360M240 0v360M360 0v360M480 0v360M600 0v360M720 0v360M840 0v360"/>
+  </g>
+  <rect x="34" y="28" width="172" height="32" rx="16" fill="#FFF" fill-opacity=".12"/>
+  <circle cx="52" cy="44" r="5" fill="#35B96F"/>
+  <text x="66" y="49" fill="#FFF" font-family="DM Sans, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">SECTOR 4 · GRID VIEW</text>
+</svg>
