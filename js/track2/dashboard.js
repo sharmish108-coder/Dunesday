@@ -1,5 +1,6 @@
 import { escapeHtml } from "../render.js";
 import { runAStar } from "../routing.js";
+import { sanitizeCsvCell } from "../csv.js";
 import { assessWaterSystem } from "./water.js";
 import { planHarvester, scoreSpiceSites } from "./extraction.js";
 import { DEMO_LEDGER, flagTransactions } from "./fraud.js";
@@ -36,11 +37,27 @@ function meterTone(level) {
   return "bg-[#35B96F]";
 }
 
-export function createOperationsDashboard({ document, getData }) {
-  const cisterns = DEMO_CISTERNS.map(cistern => ({ ...cistern }));
+export function validateCisternSnapshot(snapshot) {
+  if (snapshot === undefined) return DEMO_CISTERNS.map(cistern => ({ ...cistern }));
+  if (!Array.isArray(snapshot) || snapshot.length !== DEMO_CISTERNS.length) {
+    throw new RangeError("Saved operations data must include every demo cistern.");
+  }
+  return DEMO_CISTERNS.map((defaults, index) => {
+    const saved = snapshot[index];
+    if (!saved || saved.id !== defaults.id ||
+        !Number.isFinite(saved.level_l) || saved.level_l < 0 || saved.level_l > defaults.capacity_l ||
+        !Number.isFinite(saved.burn_l_per_hour) || saved.burn_l_per_hour < 0 || saved.burn_l_per_hour > 3000) {
+      throw new RangeError(`Saved cistern readings for ${defaults.id} are invalid.`);
+    }
+    return { ...defaults, level_l: saved.level_l, burn_l_per_hour: saved.burn_l_per_hour };
+  });
+}
+
+export function createOperationsDashboard({ document, getData, onChange = () => {}, downloadCsvFile, showToast }) {
+  const cisterns = validateCisternSnapshot();
   const root = document.getElementById("viewOperations");
 
-  function render() {
+  function getResults() {
     const data = getData();
     const riskByHex = Object.fromEntries(
       Object.values(data.cells).map(cell => [cell.key, data.effectiveRisk(cell)]),
@@ -69,6 +86,11 @@ export function createOperationsDashboard({ document, getData }) {
       }),
     });
     const transactions = flagTransactions(DEMO_LEDGER, riskByHex);
+    return { data, riskByHex, water, rankedSites, harvestPlan, transactions };
+  }
+
+  function render() {
+    const { data, water, rankedSites, harvestPlan, transactions } = getResults();
     const shortages = water.cisterns.filter(cistern => cistern.shortageImminent).length;
     const flaggedPipelines = water.pipelines.filter(pipeline => pipeline.flagged).length;
     const flaggedTransactions = transactions.filter(transaction => transaction.flagged).length;
@@ -155,6 +177,48 @@ export function createOperationsDashboard({ document, getData }) {
       `Updated from current hex risk scores · threshold ${data.alertThreshold}/100 · synthetic inputs`;
   }
 
+  function exportReport() {
+    const { data, water, rankedSites, harvestPlan, transactions } = getResults();
+    const rows = [
+      ["record_type", "id", "hex_id", "risk_score_0_to_100", "status", "details"],
+      ...water.cisterns.map(cistern => [
+        "cistern",
+        cistern.id,
+        cistern.outpost,
+        "",
+        cistern.shortageImminent ? "SHORTAGE_WATCH" : "SUPPLIED",
+        `${cistern.level_l}/${cistern.capacity_l} L; burn ${cistern.burn_l_per_hour} L/h; shortage ${formatHours(cistern.hoursToShortage)}`,
+      ]),
+      ...water.pipelines.map(pipeline => [
+        "pipeline",
+        pipeline.id,
+        pipeline.hex_ids.join(" "),
+        pipeline.maxRiskScore,
+        pipeline.flagged ? "RISK_FLAG" : "CLEAR",
+        pipeline.highThreatCrossings.map(crossing => crossing.hexId).join(" "),
+      ]),
+      ...rankedSites.map(site => [
+        "spice_site",
+        site.id,
+        site.hex_id,
+        site.risk_score,
+        site.risk_score >= data.alertThreshold ? "PAUSE" : harvestPlan.target?.id === site.id ? harvestPlan.action : "AVAILABLE",
+        `density ${Math.round(site.deposit_density * 100)}%; yield ${site.spice_yield}; fuel ${site.fuel_cost}; priority ${Math.round(site.priority_score)}`,
+      ]),
+      ...transactions.map(transaction => [
+        "transaction",
+        transaction.id,
+        transaction.hex_id,
+        transaction.risk_score,
+        transaction.flagged ? "REVIEW" : "CLEAR",
+        `${transaction.type}; amount ${transaction.amount}; ${transaction.reasons.join(" ")}`,
+      ]),
+    ];
+    const csv = rows.map(row => row.map(sanitizeCsvCell).join(",")).join("\r\n");
+    downloadCsvFile("dunewatch_operations_report.csv", csv);
+    showToast("Exported water, extraction, pipeline, and ledger report.", "teal");
+  }
+
   function handleInputChange(event) {
     const input = event.target.closest("[data-cistern-id][data-cistern-field]");
     if (!input) return;
@@ -169,12 +233,14 @@ export function createOperationsDashboard({ document, getData }) {
     }
     input.removeAttribute("aria-invalid");
     cistern[input.dataset.cisternField] = value;
+    onChange();
     render();
   }
 
   function bind() {
     root.addEventListener("change", handleInputChange);
     document.getElementById("btnRecalculateOperations").addEventListener("click", render);
+    document.getElementById("btnExportOperations").addEventListener("click", exportReport);
   }
 
   function reset() {
@@ -182,5 +248,14 @@ export function createOperationsDashboard({ document, getData }) {
     render();
   }
 
-  return { bind, render, reset };
+  function restoreSnapshot(snapshot) {
+    cisterns.splice(0, cisterns.length, ...validateCisternSnapshot(snapshot));
+    render();
+  }
+
+  function snapshot() {
+    return cisterns.map(({ id, level_l, burn_l_per_hour }) => ({ id, level_l, burn_l_per_hour }));
+  }
+
+  return { bind, render, reset, restoreSnapshot, snapshot, validateSnapshot: validateCisternSnapshot };
 }

@@ -28,11 +28,11 @@ Tailwind utilities are compiled into the local `dunewatch.utilities.css`, so the
 2. **Scenarios:** Trigger tremor, wind-filter, dust-outage, or sandworm cases to see scores, alerts, and routes respond.
 3. **Import data:** Download the CSV template, fill it with readings, and import it locally in the browser.
 4. **Route planning:** Set start and destination zones, adjust convoy safety priority, and compare the direct and risk-weighted routes. Forecast controls model simulated threat drift.
-5. **Operations:** Review cistern time-to-shortage, pipeline crossings, spice site priorities/A* harvester routes, and flagged synthetic ledger entries. Edit cistern levels and burn rates to explore shortage forecasts.
+5. **Operations:** Review cistern time-to-shortage, pipeline crossings, spice site priorities/A* harvester routes, and flagged synthetic ledger entries. Edit cistern levels and burn rates, then export an operations CSV report.
 6. **Analytics and Alerts:** Review grid summaries, hotspots, event counts, search/filter alerts, acknowledge events, and export results.
 7. **Reset:** **Reset to Demo Defaults** clears imported readings, saved settings, and alert history and restores synthetic operation inputs.
 
-Imported data, thresholds, active scenarios, route settings, and alerts persist in the current browser's `localStorage`. This is device/browser-local state, not a shared database or server upload.
+Imported data, thresholds, active scenarios, route settings, alerts, and edited cistern readings persist in the current browser's `localStorage`. This is device/browser-local state, not a shared database or server upload.
 
 ## Import sensor data
 
@@ -89,7 +89,7 @@ npm run build:css
 npm test
 ```
 
-Tests use Node's built-in `node:test` runner and cover CSV parsing/size validation, formula-safe CSV serialization, scoring and forecast decay, risk-weighted A*, persistence helpers, and Track 2 water, extraction, and ledger rules.
+Tests use Node's built-in `node:test` runner and cover CSV parsing/size validation, formula-safe CSV serialization, scoring and forecast decay, risk-weighted A*, persistence helpers, cistern state validation, and Track 2 water, extraction, and ledger rules.
 
 ## Scoring and operational limits
 

@@ -97,6 +97,9 @@ import { createOperationsDashboard } from "./track2/dashboard.js";
         lambdaWeight,
         startKey: START_KEY,
       }),
+      onChange: scheduleStatePersistence,
+      downloadCsvFile,
+      showToast,
     });
 
     function playTone(freq = 520, dur = 0.14, type = "sine") {
@@ -271,6 +274,7 @@ import { createOperationsDashboard } from "./track2/dashboard.js";
         mapLayer,
         importedDataName,
         logs,
+        operations: operationsDashboard.snapshot(),
       };
     }
 
@@ -373,6 +377,7 @@ import { createOperationsDashboard } from "./track2/dashboard.js";
       };
       const restoredCells = restoreCells(saved.cells);
       const restoredBaselineCells = restoreCells(saved.baselineCells);
+      const restoredOperations = operationsDashboard.validateSnapshot(saved.operations);
 
       const restoredLogs = saved.logs.map((item, index) => {
         if (!item || !Number.isInteger(item.id) || item.id < 1 ||
@@ -402,6 +407,7 @@ import { createOperationsDashboard } from "./track2/dashboard.js";
       logs = restoredLogs;
       logSequence = Math.max(0, ...logs.map(item => item.id));
       recomputeAllRisks();
+      operationsDashboard.restoreSnapshot(restoredOperations);
 
       document.getElementById("sliderLambda").value = String(lambdaWeight);
       document.getElementById("valLambda").textContent =

@@ -8,6 +8,7 @@ import { clearPersistedState, readPersistedState, writePersistedState } from "..
 import { assessWaterSystem } from "../js/track2/water.js";
 import { planHarvester, scoreSpiceSites } from "../js/track2/extraction.js";
 import { DEMO_LEDGER, flagTransactions } from "../js/track2/fraud.js";
+import { validateCisternSnapshot } from "../js/track2/dashboard.js";
 
 const HEADER = "column,row,tremor_sigma,wind_kmh,temp_c,moisture,historical_density";
 const EXAMPLE_ROW = "3,2,3.8,24,43,0.26,0.52";
@@ -141,6 +142,16 @@ test("synthetic transaction ledger distinguishes low-risk claims from higher-ris
   const rows = flagTransactions(DEMO_LEDGER, { "0,0": 19, "3,2": 51 });
   assert.equal(rows[0].flagged, true);
   assert.equal(rows[1].flagged, false);
+});
+
+test("operation settings support legacy defaults and reject invalid persisted cistern readings", () => {
+  const defaults = validateCisternSnapshot();
+  assert.equal(defaults.length, 3);
+  assert.throws(() => validateCisternSnapshot([
+    { id: "CIS-ALPHA", level_l: 18001, burn_l_per_hour: 1 },
+    { id: "CIS-SIETCH", level_l: 100, burn_l_per_hour: 1 },
+    { id: "CIS-RIDGE", level_l: 100, burn_l_per_hour: 1 },
+  ]), /invalid/);
 });
 
 test("local session state round-trips and can be cleared", () => {

@@ -524,7 +524,10 @@
           <h2 class="mt-1 text-xl font-extrabold text-[#252525]">Water, extraction &amp; integrity</h2>
           <p class="mt-1 max-w-3xl text-xs leading-relaxed text-[#554C59]">Operational planning hooks use the same live hex risk scores as the command map. Demo cisterns, spice deposits, and ledger entries are synthetic.</p>
         </div>
-        <button id="btnRecalculateOperations" class="btn rounded-xl bg-[#166534] px-4 py-2 text-xs font-bold text-white hover:bg-[#124C2A]">Recalculate operations</button>
+        <div class="flex flex-wrap gap-2">
+          <button id="btnExportOperations" class="btn rounded-xl border border-[#166534]/30 bg-white px-4 py-2 text-xs font-bold text-[#166534] hover:bg-[#F3FBF6]">Export operations CSV</button>
+          <button id="btnRecalculateOperations" class="btn rounded-xl bg-[#166534] px-4 py-2 text-xs font-bold text-white hover:bg-[#124C2A]">Recalculate operations</button>
+        </div>
       </section>
 
       <p id="operationsStatus" class="panel px-4 py-3 text-xs text-[#554C59]" role="status" aria-live="polite">Waiting for the current risk grid.</p>
