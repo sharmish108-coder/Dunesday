@@ -5,6 +5,7 @@ export function activateView(activePage, {
   drawMap,
   renderAnalytics,
   renderAlertCenter,
+  renderOperations,
 }) {
   if (!Object.hasOwn(views, activePage)) throw new RangeError(`Unknown DUNEWATCH view: ${activePage}`);
   mapIntro.forEach(section => section.classList.toggle("hidden", activePage !== "map"));
@@ -20,4 +21,5 @@ export function activateView(activePage, {
   if (activePage === "map") drawMap();
   if (activePage === "analytics") renderAnalytics();
   if (activePage === "alerts") renderAlertCenter();
+  if (activePage === "operations") renderOperations();
 }

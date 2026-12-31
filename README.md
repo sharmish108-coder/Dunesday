@@ -28,8 +28,9 @@ Tailwind utilities are compiled into the local `dunewatch.utilities.css`, so the
 2. **Scenarios:** Trigger tremor, wind-filter, dust-outage, or sandworm cases to see scores, alerts, and routes respond.
 3. **Import data:** Download the CSV template, fill it with readings, and import it locally in the browser.
 4. **Route planning:** Set start and destination zones, adjust convoy safety priority, and compare the direct and risk-weighted routes. Forecast controls model simulated threat drift.
-5. **Analytics and Alerts:** Review grid summaries, hotspots, event counts, search/filter alerts, acknowledge events, and export results.
-6. **Reset:** **Reset to Demo Defaults** clears imported readings, saved settings, and alert history.
+5. **Operations:** Review cistern time-to-shortage, pipeline crossings, spice site priorities/A* harvester routes, and flagged synthetic ledger entries. Edit cistern levels and burn rates to explore shortage forecasts.
+6. **Analytics and Alerts:** Review grid summaries, hotspots, event counts, search/filter alerts, acknowledge events, and export results.
+7. **Reset:** **Reset to Demo Defaults** clears imported readings, saved settings, and alert history and restores synthetic operation inputs.
 
 Imported data, thresholds, active scenarios, route settings, and alerts persist in the current browser's `localStorage`. This is device/browser-local state, not a shared database or server upload.
 
@@ -59,6 +60,7 @@ Columns are integers `0–6`; rows are integers `0–5`; each coordinate may occ
 │   ├── main.js                      # app orchestration and event handling
 │   ├── map-renderer.js              # hex-grid canvas drawing and hit-test geometry
 │   ├── model.js                     # feature scores and forecast risk
+│   ├── track2/dashboard.js          # integrated water, extraction, and ledger view
 │   ├── render.js                    # safe summaries and alert rendering
 │   ├── routing.js                  # hex-grid neighbors and A*
 │   ├── state.js                    # versioned localStorage operations
@@ -69,13 +71,13 @@ Columns are integers `0–6`; rows are integers `0–5`; each coordinate may occ
 └── tests/core.test.js
 ```
 
-The Track 2 modules are pure, data-in/data-out hooks that accept the same per-hex `risk_score` map:
+The Operations view composes Track 2 data-in/data-out hooks that use the same per-hex `risk_score` source:
 
-- `water.js`: cistern burn-rate/time-to-shortage estimates and pipeline high-threat crossings.
+- `water.js`: editable cistern burn-rate/time-to-shortage estimates and pipeline high-threat crossings.
 - `extraction.js`: spice yield minus risk-weighted cost and fuel, with pause/reroute planning through a supplied A* route callback.
 - `fraud.js`: synthetic transaction examples and low-risk loss-claim/emergency-draw flags.
 
-These are domain hooks, not finished dashboard pages or a connected backend. They can accept data fetched from a future FastAPI service without changing their scoring interfaces.
+The Operations dashboard runs on synthetic data in the browser; it is not connected to a backend or real water, extraction, or financial systems. The pure hooks can accept data from a future FastAPI service without changing their scoring interfaces.
 
 ## Build CSS and run tests
 
@@ -87,7 +89,7 @@ npm run build:css
 npm test
 ```
 
-Tests use Node's built-in `node:test` runner and cover CSV parsing/size validation, formula-safe CSV serialization, scoring and forecast decay, risk-weighted A*, persistence helpers, and Track 2 hooks.
+Tests use Node's built-in `node:test` runner and cover CSV parsing/size validation, formula-safe CSV serialization, scoring and forecast decay, risk-weighted A*, persistence helpers, and Track 2 water, extraction, and ledger rules.
 
 ## Scoring and operational limits
 

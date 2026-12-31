@@ -44,6 +44,9 @@
           <button id="tabAlerts" class="btn rounded-lg px-3 py-1.5 text-xs font-semibold text-[#415457] hover:bg-[#FAF7F1]">
             Alerts
           </button>
+          <button id="tabOperations" class="btn rounded-lg px-3 py-1.5 text-xs font-semibold text-[#415457] hover:bg-[#FAF7F1]" aria-label="Operations">
+            <span class="hidden sm:inline">Operations</span><span class="sm:hidden">Ops</span>
+          </button>
           <button id="tabModel" class="btn rounded-lg px-3 py-1.5 text-xs font-semibold text-[#415457] hover:bg-[#FAF7F1]" aria-label="Model and Method">
             <span class="hidden sm:inline">Model &amp; Method</span><span class="sm:hidden">Method</span>
           </button>
@@ -513,7 +516,99 @@
       </div>
     </div>
 
-    <!-- VIEW 3: LIVE ANALYTICS -->
+    <!-- VIEW 3: OPERATIONS -->
+    <div id="viewOperations" class="hidden space-y-4" aria-label="Track 2 operations">
+      <section class="panel flex flex-wrap items-center justify-between gap-4 p-5">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#166534]">Track 2 · Resource operations</p>
+          <h2 class="mt-1 text-xl font-extrabold text-[#252525]">Water, extraction &amp; integrity</h2>
+          <p class="mt-1 max-w-3xl text-xs leading-relaxed text-[#554C59]">Operational planning hooks use the same live hex risk scores as the command map. Demo cisterns, spice deposits, and ledger entries are synthetic.</p>
+        </div>
+        <button id="btnRecalculateOperations" class="btn rounded-xl bg-[#166534] px-4 py-2 text-xs font-bold text-white hover:bg-[#124C2A]">Recalculate operations</button>
+      </section>
+
+      <p id="operationsStatus" class="panel px-4 py-3 text-xs text-[#554C59]" role="status" aria-live="polite">Waiting for the current risk grid.</p>
+
+      <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <article class="panel p-4">
+          <p class="text-[10px] font-bold uppercase tracking-wide text-[#554C59]">Cisterns in shortage watch</p>
+          <p id="operationsCisternCount" class="mt-2 text-2xl font-extrabold text-[#252525]">—</p>
+          <p class="text-[10px] text-[#777777]">Estimated time to shortage ≤ 24 h</p>
+        </article>
+        <article class="panel p-4">
+          <p class="text-[10px] font-bold uppercase tracking-wide text-[#554C59]">Threatened pipelines</p>
+          <p id="operationsPipelineCount" class="mt-2 text-2xl font-extrabold text-[#252525]">—</p>
+          <p class="text-[10px] text-[#777777]">Crosses current alert threshold</p>
+        </article>
+        <article class="panel p-4">
+          <p class="text-[10px] font-bold uppercase tracking-wide text-[#554C59]">Harvester plan</p>
+          <p id="operationsHarvestAction" class="mt-2 text-sm font-extrabold text-[#166534]">—</p>
+          <p class="text-[10px] text-[#777777]">Yield − λ × risk − fuel</p>
+        </article>
+        <article class="panel p-4">
+          <p class="text-[10px] font-bold uppercase tracking-wide text-[#554C59]">Ledger items to review</p>
+          <p id="operationsFraudCount" class="mt-2 text-2xl font-extrabold text-[#252525]">—</p>
+          <p class="text-[10px] text-[#777777]">Claims or draws in low-risk zones</p>
+        </article>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
+        <section class="panel space-y-4 p-4 sm:p-5" aria-labelledby="waterOpsHeading">
+          <div>
+            <h3 id="waterOpsHeading" class="text-sm font-extrabold text-[#252525]">Smart water management</h3>
+            <p class="mt-1 text-[11px] text-[#554C59]">Edit level or burn rate to forecast shortages. Pipeline crossings update with map risk.</p>
+          </div>
+          <div id="operationsCisterns" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
+          <div>
+            <h4 class="mb-2 text-xs font-bold text-[#252525]">Pipeline risk flags</h4>
+            <ul id="operationsPipelines" class="space-y-2"></ul>
+          </div>
+        </section>
+
+        <section class="panel space-y-4 p-4 sm:p-5" aria-labelledby="extractionOpsHeading">
+          <div>
+            <h3 id="extractionOpsHeading" class="text-sm font-extrabold text-[#252525]">Risk-aware spice extraction</h3>
+            <p class="mt-1 text-[11px] text-[#554C59]">Sites are ranked by yield minus risk-weighted cost and fuel. Unsafe sites are paused; the recommended site gets an A* route.</p>
+          </div>
+          <div class="rounded-xl border border-[#35B96F]/30 bg-[#F3FBF6] p-3">
+            <p class="text-[10px] font-bold uppercase tracking-wide text-[#166534]">Recommended harvester action</p>
+            <p id="operationsHarvestStatus" class="mt-1 text-sm font-extrabold text-[#252525]">—</p>
+            <p id="operationsHarvestRoute" class="mt-1 break-words text-[10px] leading-relaxed text-[#554C59]">—</p>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-[#DFDBD2]">
+            <table class="min-w-[760px] w-full text-left">
+              <caption class="sr-only">Spice site density, yield, risk-adjusted priority, and harvester status</caption>
+              <thead class="bg-[#FAF7F1] text-[10px] font-bold uppercase text-[#554C59]">
+              <tr><th class="px-3 py-2">Site</th><th class="px-3 py-2 text-right">Hex</th><th class="px-3 py-2 text-right">Density</th><th class="px-3 py-2 text-right">Yield</th><th class="px-3 py-2 text-right">Fuel</th><th class="px-3 py-2 text-right">Risk</th><th class="px-3 py-2 text-right">Priority</th><th class="px-3 py-2 text-right">Action</th></tr>
+              </thead>
+              <tbody id="operationsSpiceSites" class="divide-y divide-[#DFDBD2]"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel space-y-3 p-4 sm:p-5" aria-labelledby="fraudOpsHeading">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h3 id="fraudOpsHeading" class="text-sm font-extrabold text-[#252525]">Transaction integrity ledger</h3>
+            <p class="mt-1 text-[11px] text-[#554C59]">Synthetic spice-loss claims and emergency water draws are flagged when reported in low-risk zones.</p>
+          </div>
+          <p id="operationsLedgerSummary" class="text-[10px] font-semibold text-[#554C59]" role="status"></p>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-[#DFDBD2]">
+          <table class="min-w-[600px] w-full text-left">
+            <caption class="sr-only">Synthetic transactions with associated hex risk scores and review flags</caption>
+            <thead class="bg-[#FAF7F1] text-[10px] font-bold uppercase text-[#554C59]">
+              <tr><th class="px-3 py-2">Transaction</th><th class="px-3 py-2">Type</th><th class="px-3 py-2 text-right">Hex</th><th class="px-3 py-2 text-right">Risk</th><th class="px-3 py-2 text-right">Amount</th><th class="px-3 py-2 text-right">Status</th></tr>
+            </thead>
+            <tbody id="operationsLedger" class="divide-y divide-[#DFDBD2]"></tbody>
+          </table>
+        </div>
+      </section>
+      <p class="px-1 text-[10px] leading-relaxed text-[#777777]">These are illustrative planning signals, not verified supply forecasts, financial investigations, or field instructions. Validate real telemetry and ledger data before operational use.</p>
+    </div>
+
+    <!-- VIEW 4: LIVE ANALYTICS -->
     <div id="viewAnalytics" class="hidden space-y-4" aria-label="Analytics overview">
       <section class="panel grid grid-cols-1 items-center gap-4 p-5 md:grid-cols-[minmax(0,1fr)_auto]">
         <div>
@@ -603,7 +698,7 @@
       </section>
     </div>
 
-    <!-- VIEW 4: ALERT CENTER -->
+    <!-- VIEW 5: ALERT CENTER -->
     <div id="viewAlerts" class="hidden space-y-4" aria-label="Alert center">
       <section class="panel grid grid-cols-1 items-center gap-4 p-5 md:grid-cols-[minmax(0,1fr)_auto]">
         <div>

@@ -18,6 +18,7 @@ import {
   updateScenarioPill as renderScenarioPill,
 } from "./render.js";
 import { activateView } from "./ui.js";
+import { createOperationsDashboard } from "./track2/dashboard.js";
 
 'use strict';
 
@@ -86,6 +87,16 @@ import { activateView } from "./ui.js";
       document,
       getLogs: () => logs,
       renderAlertSeverityChart,
+    });
+    const operationsDashboard = createOperationsDashboard({
+      document,
+      getData: () => ({
+        cells,
+        effectiveRisk,
+        alertThreshold,
+        lambdaWeight,
+        startKey: START_KEY,
+      }),
     });
 
     function playTone(freq = 520, dur = 0.14, type = "sine") {
@@ -1292,6 +1303,7 @@ import { activateView } from "./ui.js";
       }
       importedDataName = "";
       initCells();
+      operationsDashboard.reset();
       updateDataSourceStatus();
       document.getElementById("filterVerdict").textContent = "CLEAN SIGNAL";
       document.getElementById("filterVerdict").className = "rounded-full bg-[#E8F4F3] px-2.5 py-0.5 text-[10px] font-bold text-[#0A5C5E]";
@@ -1480,18 +1492,21 @@ import { activateView } from "./ui.js";
         motionPreference.addListener(updateAnimationLifecycle);
       }
       window.addEventListener("pagehide", persistStateNow);
+      operationsDashboard.bind();
 
       // Tabs
       const tabs = {
         map: document.getElementById("tabMap"),
         analytics: document.getElementById("tabAnalytics"),
         alerts: document.getElementById("tabAlerts"),
+        operations: document.getElementById("tabOperations"),
         model: document.getElementById("tabModel")
       };
       const views = {
         map: document.getElementById("viewMap"),
         analytics: document.getElementById("viewAnalytics"),
         alerts: document.getElementById("viewAlerts"),
+        operations: document.getElementById("viewOperations"),
         model: document.getElementById("viewModel")
       };
       const mapIntro = [
@@ -1510,6 +1525,7 @@ import { activateView } from "./ui.js";
           drawMap,
           renderAnalytics,
           renderAlertCenter,
+          renderOperations: operationsDashboard.render,
         });
         updateAnimationLifecycle();
       }

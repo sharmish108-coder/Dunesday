@@ -1,8 +1,8 @@
 import { readRiskScore } from "./shared.js";
 
 export const DEMO_LEDGER = Object.freeze([
-  Object.freeze({ id: "TX-1001", type: "spice_loss_claim", hex_id: "1,1", amount: 72 }),
-  Object.freeze({ id: "TX-1002", type: "emergency_water_draw", hex_id: "5,4", amount: 180 }),
+  Object.freeze({ id: "TX-1001", type: "spice_loss_claim", hex_id: "0,0", amount: 72 }),
+  Object.freeze({ id: "TX-1002", type: "emergency_water_draw", hex_id: "3,2", amount: 180 }),
 ]);
 
 export function flagTransactions(transactions, riskByHex, { lowRiskCeiling = 30 } = {}) {

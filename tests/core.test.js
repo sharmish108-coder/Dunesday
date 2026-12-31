@@ -7,7 +7,7 @@ import { parseSensorCsv, sanitizeCsvCell } from "../js/csv.js";
 import { clearPersistedState, readPersistedState, writePersistedState } from "../js/state.js";
 import { assessWaterSystem } from "../js/track2/water.js";
 import { planHarvester, scoreSpiceSites } from "../js/track2/extraction.js";
-import { flagTransactions } from "../js/track2/fraud.js";
+import { DEMO_LEDGER, flagTransactions } from "../js/track2/fraud.js";
 
 const HEADER = "column,row,tremor_sigma,wind_kmh,temp_c,moisture,historical_density";
 const EXAMPLE_ROW = "3,2,3.8,24,43,0.26,0.52";
@@ -133,6 +133,12 @@ test("Track 2 fraud hooks flag low-risk emergency draws and loss claims", () => 
     { id: "TX-1", type: "spice_loss_claim", hex_id: "1,1", amount: 10 },
     { id: "TX-2", type: "emergency_water_draw", hex_id: "2,2", amount: 20 },
   ], { "1,1": 12, "2,2": 82 });
+  assert.equal(rows[0].flagged, true);
+  assert.equal(rows[1].flagged, false);
+});
+
+test("synthetic transaction ledger distinguishes low-risk claims from higher-risk activity", () => {
+  const rows = flagTransactions(DEMO_LEDGER, { "0,0": 19, "3,2": 51 });
   assert.equal(rows[0].flagged, true);
   assert.equal(rows[1].flagged, false);
 });
