@@ -2,6 +2,8 @@
 
 **Explore environmental risk signals, compare safer routes, and review simulated alerts.**
 
+**PROTOTYPE: https://dunesday-1jh9.vercel.app/**
+
 DUNEWATCH is a browser-based environmental monitoring demo. It combines a grid of sensor readings with transparent heuristic scores, an interactive risk map, scenario simulations, and route planning.
 
 ![Illustration of the DUNEWATCH Sector 4 terrain grid, sensor points, and route](./dunewatch-analytics-landscape.svg)
