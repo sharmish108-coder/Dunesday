@@ -1,1 +1,6 @@
 node_modules/
+
+# Python / backend artifacts
+__pycache__/
+*.pyc
+data/*.db

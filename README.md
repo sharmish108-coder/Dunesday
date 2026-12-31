@@ -109,3 +109,34 @@ The risk score also factors in tremor, historical density, temperature, moisture
 - Page images and the Tailwind utility build are local.
 - CSV imports are size-limited and validated; exported text cells are protected against spreadsheet formula injection.
 - Persisted state is validated before restoring and remains local to the browser profile.
+
+## Backend & shared storage
+
+A FastAPI backend (`backend/`) provides shared storage in `data/dunewatch.db` (SQLite) and a REST API under `/api`:
+
+- `GET /api/health` — service health
+- `GET /api/cells` — all grid sensor records
+- `GET /api/cell/{key}` — single cell
+- `POST /api/cells/{key}/update` — update a cell
+- `GET /api/alerts` / `GET /api/alert-logs` — alert log
+- `GET /api/operations` — cisterns, pipelines, spice sites, transactions
+- `GET /api/predictions/{cell_key}` — predicted risk score with feature contributions and confidence band
+- `GET /api/historical-check/{cell_key}` — stored historical values for comparison
+- `GET /api/model-validation` — accuracy, precision, recall, false-alarm rate, miss rate, and 95% Wilson CI
+
+Start it with:
+
+```sh
+python3 -m uvicorn backend.main:app --port 8001
+```
+
+Browser `localStorage` still holds demo device state; shared records live only when written through the backend API. See `DEPLOY.md` for hosting, monitoring, error reporting, and operational limitations.
+
+## Real data sources
+
+Demo readings were seeded from hand-weighted rules. Intended real sources are documented in `data/README.md` (NOAA CO-OPS water levels, OpenWeatherMap wind/temperature, NOAA/USGS soil moisture/historical density; spice/ledger as internal records). Replace seeded values through the API before operational use.
+
+## Verification
+
+Run `./verify.sh` to execute the unit tests, check backend health/model-validation metrics, inspect exported CSV header definitions, and review the accessibility/responsive checklist.
+
