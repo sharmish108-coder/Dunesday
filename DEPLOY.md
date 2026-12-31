@@ -3,7 +3,7 @@
 ## Hosting choice
 Run the backend as a Python FastAPI service behind a reverse proxy.
 
-Recommended: a single container image on **Render/Railway/Heroku** (free/low tier) or a small VM with **systemd + nginx**. Static frontend assets (`dunewatch_environmental_threat_prediction_mvp.html`, `js/`, `dunewatch.styles.css`, `dunewatch.utilities.css`) can be served from the same host or fronted by **Vercel/Netlify/GitHub Pages** if kept client-only.
+Recommended: a single container image on **Render/Railway/Heroku** (free/low tier) or a small VM with **systemd + nginx**. Static frontend assets (`index.html`, `js/`, `dunewatch.styles.css`, `dunewatch.utilities.css`) can be served from the same host or fronted by **Vercel/Netlify/GitHub Pages** if kept client-only.
 
 Example container command:
 

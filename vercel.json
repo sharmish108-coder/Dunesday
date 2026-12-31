@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "dunewatch.app.js", "use": "@vercel/static" },
+    { "src": "dunewatch.utilities.css", "use": "@vercel/static" },
+    { "src": "dunewatch.styles.css", "use": "@vercel/static" },
+    { "src": "js/**", "use": "@vercel/static" },
+    { "src": "assets/**", "use": "@vercel/static" },
+    { "src": "*.svg", "use": "@vercel/static" },
+    { "src": "*.png", "use": "@vercel/static" },
+    { "src": "*.jpg", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/dunewatch.app.js", "dest": "/dunewatch.app.js" },
+    { "src": "/dunewatch.utilities.css", "dest": "/dunewatch.utilities.css" },
+    { "src": "/dunewatch.styles.css", "dest": "/dunewatch.styles.css" },
+    { "src": "/dunewatch-logo.png", "dest": "/dunewatch-logo.png" },
+    { "src": "/dunewatch-analytics-landscape.svg", "dest": "/dunewatch-analytics-landscape.svg" },
+    { "src": "/dunewatch-alert-radar.svg", "dest": "/dunewatch-alert-radar.svg" },
+    { "src": "/js/(.*)", "dest": "/js/$1" },
+    { "src": "/assets/(.*)", "dest": "/assets/$1" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}

@@ -18,7 +18,7 @@ The application runs as static files; no backend or build step is needed to use 
 python3 -m http.server 8000
 ```
 
-On Windows, use `py -m http.server 8000`. Open <http://localhost:8000/dunewatch_environmental_threat_prediction_mvp.html>.
+On Windows, use `py -m http.server 8000`. Open <http://localhost:8000/index.html>.
 
 Tailwind utilities are compiled into the local `dunewatch.utilities.css`, so the layout and theme work offline. Chart.js and Google Fonts are pinned/loaded from CDNs; if they are unavailable, the app uses local font fallbacks and chart fallbacks. A network connection is needed for those optional enhancements.
 
@@ -49,7 +49,7 @@ Columns are integers `0–6`; rows are integers `0–5`; each coordinate may occ
 
 ```text
 .
-├── dunewatch_environmental_threat_prediction_mvp.html
+├── index.html
 ├── dunewatch.app.js                 # ES-module browser entry point
 ├── dunewatch.utilities.css          # checked-in, compiled Tailwind utilities
 ├── dunewatch.styles.css             # authored design system and responsive rules

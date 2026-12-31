@@ -1,6 +1,6 @@
 module.exports = {
   content: [
-    "./dunewatch_environmental_threat_prediction_mvp.html",
+    "./index.html",
     "./dunewatch.app.js",
     "./js/**/*.js",
   ],

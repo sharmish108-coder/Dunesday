@@ -36,9 +36,9 @@ grep -n 'risk_score_0_to_100\|severity,status,message\|record_type,id,hex_id' js
 
 echo
 echo "== Accessibility checklist (manual / automated with axe) =="
-grep -q '<html lang="en"' dunewatch_environmental_threat_prediction_mvp.html && echo "OK html lang" || echo "MISS html lang"
-grep -q 'viewport' dunewatch_environmental_threat_prediction_mvp.html && echo "OK viewport meta" || echo "MISS viewport meta"
-grep -q 'aria-' dunewatch_environmental_threat_prediction_mvp.html && echo "OK ARIA attributes present" || echo "MISS ARIA attributes"
+grep -q '<html lang="en"' index.html && echo "OK html lang" || echo "MISS html lang"
+grep -q 'viewport' index.html && echo "OK viewport meta" || echo "MISS viewport meta"
+grep -q 'aria-' index.html && echo "OK ARIA attributes present" || echo "MISS ARIA attributes"
 grep -q 'prefers-reduced-motion' js/main.js && echo "OK reduced-motion handling" || echo "MISS reduced-motion handling"
 
 echo
