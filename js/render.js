@@ -32,7 +32,7 @@ export function createAlertRenderer({ document, getLogs, renderAlertSeverityChar
   function renderAlertCenter() {
     const logs = getLogs();
     const total = logs.length;
-    const unread = logs.filter(item => !item.acknowledged).length;
+    const unread = logs.filter(item => !item.acknowledged && item.severity !== "INFO").length;
     const critical = logs.filter(item => item.severity === "CRITICAL").length;
     const warnings = logs.filter(item => item.severity === "WARN").length;
     document.getElementById("alertTotalCount").textContent = String(total);

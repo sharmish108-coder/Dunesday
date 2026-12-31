@@ -68,11 +68,14 @@ export function effectiveRisk(cell, {
 }
 
 export function activityIndex(cell, riskScore = cell.risk) {
-  const tremorIndex = Math.min(100, (cell.tremor / 4.5) * 100);
-  const weights = CONFIG.scoring.activityWeights;
-  return Math.round(
-    riskScore * weights.risk +
-    tremorIndex * weights.tremor +
-    cell.hist * 100 * weights.history,
-  );
+  const shap = cell.shap;
+  if (shap) {
+    return Math.round(shap.tremor + shap.hist + shap.temp + shap.moisture + shap.wind);
+  }
+  const tremor = Math.min(52, cell.tremor * 15.5);
+  const history = Math.min(24, cell.hist * 36);
+  const temperature = Math.max(0, Math.min(12, (cell.temp - 34) * 0.85));
+  const moisture = Math.max(0, Math.min(8, (0.35 - cell.moisture) * 28));
+  const wind = cell.windBlocked ? 0 : Math.min(8, Math.max(0, (cell.wind - 25) * 0.18));
+  return Math.round(tremor + history + temperature + moisture + wind);
 }

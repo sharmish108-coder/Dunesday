@@ -140,7 +140,7 @@
         <button id="btnDownloadTemplate" class="btn rounded-xl border border-[#DFDBD2] bg-white px-3 py-2 text-xs font-semibold text-[#415457] hover:bg-[#FAF7F1]">
           Download Template
         </button>
-        <span id="csvImportStatus" class="basis-full text-right text-[10px] text-[#415457]" role="status">Demo dataset active</span>
+        <span id="csvImportStatus" class="basis-full whitespace-nowrap overflow-hidden text-ellipsis text-right text-[10px] text-[#415457]" role="status">Demo dataset active</span>
       </div>
     </section>
 
@@ -215,6 +215,7 @@
               <span id="legendHigh" class="flex items-center gap-1"><span class="h-2.5 w-2.5 rounded-sm bg-[#DF6C3D]"></span><span>High</span></span>
               <span class="flex items-center gap-1"><span class="inline-block h-0.5 w-4 bg-[#0A5C5E]"></span>A* Risk-Weighted Route</span>
               <span class="flex items-center gap-1"><span class="inline-block h-0.5 w-4 border-t-2 border-dashed border-[#C84B11]"></span>Direct</span>
+              <span class="flex items-center gap-1"><span class="inline-block h-0.5 w-4 border-t-2 border-dashed border-[#554C59]"></span>Estimated zone</span>
               </div>
             </div>
           </div>
@@ -223,7 +224,7 @@
             <img src="assets/terrain-map-overlay.jpg" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30 mix-blend-multiply" />
             <canvas id="hexMap" aria-label="Interactive Sector 4 risk heatmap"></canvas>
             <!-- Subtle overlay pill -->
-            <div id="mapOverlayBanner" class="pointer-events-none absolute left-3 top-3 hidden rounded-xl border border-[#C84B11] bg-[#0B1E21]/92 px-3 py-1.5 text-xs font-bold text-white shadow-md">
+            <div id="mapOverlayBanner" class="pointer-events-none absolute left-3 top-3 hidden rounded-xl border border-[#C84B11] bg-[#C84B11] px-3 py-1.5 text-xs font-bold text-white shadow-lg">
               ⚠ High-risk zone detected. Review the recommended route.
             </div>
           </div>
@@ -418,7 +419,7 @@
               All Sector 4 telemetry in this interactive preview uses <strong>simulated data</strong>, allowing users to explore the pipeline without live field hardware.
             </p>
             <p class="mt-2 text-xs leading-relaxed text-[#415457]">
-              This build uses deterministic, hand-weighted scoring rules rather than a trained ML model. Risk and activity scores range from 0–100; they are demonstration heuristics, not calibrated probabilities or operational warnings. Field use requires calibrated local data, independent validation, and human review.
+              This build uses deterministic, hand-weighted scoring rules rather than a trained scoring engine. Risk and activity scores range from 0–100; they are demonstration heuristics, not calibrated probabilities or operational warnings. Field use requires calibrated local data, independent validation, and human review.
             </p>
             <div class="mt-3 inline-block rounded-xl border border-[#DFDBD2] bg-[#FAF7F1] px-3 py-2 font-mono text-[11px] text-[#0B1E21]">
               <strong>cost(u→v)</strong> = dist + λ · risk_score(v)
@@ -441,7 +442,7 @@
           <div class="rounded-xl border border-[#DFDBD2] bg-[#FAF7F1] p-4">
             <h3 class="text-xs font-extrabold uppercase tracking-wide text-[#0A5C5E]">1. Dual-Stage Noise Filter</h3>
             <p class="mt-1.5 text-xs leading-relaxed text-[#415457]">
-              Cross-checks surface wind speed against deep sub-surface tremor frequency. High-frequency surface gusts spike the raw reading without passing into the ML model—preventing costly convoy false alarms.
+              Cross-checks surface wind speed against deep sub-surface tremor frequency. High-frequency surface gusts spike the raw reading without passing into the scoring engine—preventing costly convoy false alarms.
             </p>
           </div>
           <div class="rounded-xl border border-[#DFDBD2] bg-[#FAF7F1] p-4">
@@ -555,6 +556,30 @@
         </article>
       </div>
 
+      <!-- LIVE IMPACT KPI STRIP -->
+      <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <article class="panel p-4 border-[#166534]">
+          <p class="text-[10px] font-bold uppercase tracking-wide text-[#166534]">Harvesters Paused</p>
+          <p id="opsImpactHarvesters" class="mt-2 text-2xl font-extrabold text-[#166534]">—</p>
+          <p class="text-[10px] text-[#777777]">Extraction sites on hold due to risk</p>
+        </article>
+        <article class="panel p-4 border-[#166534]">
+          <p class="text-[10px] font-bold uppercase tracking-wide text-[#166534]">Pipelines Flagged</p>
+          <p id="opsImpactPipelines" class="mt-2 text-2xl font-extrabold text-[#166534]">—</p>
+          <p class="text-[10px] text-[#777777]">Crossings above alert threshold</p>
+        </article>
+        <article class="panel p-4 border-[#166534]">
+          <p class="text-[10px] font-bold uppercase tracking-wide text-[#166534]">Lowest Water Buffer (h)</p>
+          <p id="opsImpactWater" class="mt-2 text-2xl font-extrabold text-[#166534]">—</p>
+          <p class="text-[10px] text-[#777777]">Hours until nearest cistern shortage</p>
+        </article>
+        <article class="panel p-4 border-[#166534]">
+          <p class="text-[10px] font-bold uppercase tracking-wide text-[#166534]">Risk Avoided (pts)</p>
+          <p id="opsImpactRisk" class="mt-2 text-2xl font-extrabold text-[#166534]">—</p>
+          <p class="text-[10px] text-[#777777]">Direct vs risk-weighted route peak</p>
+        </article>
+      </div>
+
       <div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <section class="panel space-y-4 p-4 sm:p-5" aria-labelledby="waterOpsHeading">
           <div>
@@ -562,6 +587,13 @@
             <p class="mt-1 text-[11px] text-[#554C59]">Edit level or burn rate to forecast shortages. Pipeline crossings update with map risk.</p>
           </div>
           <div id="operationsCisterns" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
+
+          <!-- WATER TRANSFER CARD -->
+          <div class="rounded-xl border border-[#166534]/30 bg-[#F3FBF6] p-3">
+            <p class="mb-1 text-xs font-bold uppercase tracking-wide text-[#166534]">Water redistribution suggestion</p>
+            <p id="opsWaterTransfer" class="text-xs text-[#166534]">—</p>
+          </div>
+
           <div>
             <h4 class="mb-2 text-xs font-bold text-[#252525]">Pipeline risk flags</h4>
             <ul id="operationsPipelines" class="space-y-2"></ul>
@@ -578,11 +610,11 @@
             <p id="operationsHarvestStatus" class="mt-1 text-sm font-extrabold text-[#252525]">—</p>
             <p id="operationsHarvestRoute" class="mt-1 break-words text-[10px] leading-relaxed text-[#554C59]">—</p>
           </div>
-          <div class="overflow-x-auto rounded-xl border border-[#DFDBD2]">
-            <table class="min-w-[760px] w-full text-left">
+          <div class="rounded-xl border border-[#DFDBD2]">
+            <table class="w-full text-[9px] text-left">
               <caption class="sr-only">Spice site density, yield, risk-adjusted priority, and harvester status</caption>
-              <thead class="bg-[#FAF7F1] text-[10px] font-bold uppercase text-[#554C59]">
-              <tr><th class="px-3 py-2">Site</th><th class="px-3 py-2 text-right">Hex</th><th class="px-3 py-2 text-right">Density</th><th class="px-3 py-2 text-right">Yield</th><th class="px-3 py-2 text-right">Fuel</th><th class="px-3 py-2 text-right">Risk</th><th class="px-3 py-2 text-right">Priority</th><th class="px-3 py-2 text-right">Action</th></tr>
+              <thead class="bg-[#FAF7F1] text-[9px] font-bold uppercase text-[#554C59]">
+              <tr><th class="px-2 py-1.5">Site</th><th class="px-2 py-1.5 text-right">Hex</th><th class="px-2 py-1.5 text-right">Density</th><th class="px-2 py-1.5 text-right">Yield</th><th class="px-2 py-1.5 text-right">Fuel</th><th class="px-2 py-1.5 text-right">Risk</th><th class="px-2 py-1.5 text-right">Priority</th><th class="px-2 py-1.5 text-right">Action</th></tr>
               </thead>
               <tbody id="operationsSpiceSites" class="divide-y divide-[#DFDBD2]"></tbody>
             </table>
@@ -598,14 +630,37 @@
           </div>
           <p id="operationsLedgerSummary" class="text-[10px] font-semibold text-[#554C59]" role="status"></p>
         </div>
-        <div class="overflow-x-auto rounded-xl border border-[#DFDBD2]">
-          <table class="min-w-[600px] w-full text-left">
+        <div class="rounded-xl border border-[#DFDBD2]">
+          <table class="w-full text-[9px] text-left">
             <caption class="sr-only">Synthetic transactions with associated hex risk scores and review flags</caption>
-            <thead class="bg-[#FAF7F1] text-[10px] font-bold uppercase text-[#554C59]">
-              <tr><th class="px-3 py-2">Transaction</th><th class="px-3 py-2">Type</th><th class="px-3 py-2 text-right">Hex</th><th class="px-3 py-2 text-right">Risk</th><th class="px-3 py-2 text-right">Amount</th><th class="px-3 py-2 text-right">Status</th></tr>
+            <thead class="bg-[#FAF7F1] text-[9px] font-bold uppercase text-[#554C59]">
+              <tr><th class="px-2 py-1.5">Transaction</th><th class="px-2 py-1.5">Type</th><th class="px-2 py-1.5 text-right">Hex</th><th class="px-2 py-1.5 text-right">Risk</th><th class="px-2 py-1.5 text-right">Amount</th><th class="px-2 py-1.5 text-right">Status</th><th class="px-2 py-1.5 text-right">Action</th></tr>
             </thead>
             <tbody id="operationsLedger" class="divide-y divide-[#DFDBD2]"></tbody>
           </table>
+        </div>
+
+        <!-- LOG TEST TRANSACTION FORM -->
+        <div class="mt-3 rounded-xl border border-[#DFDBD2] bg-[#FAF7F1] p-3">
+          <p class="mb-2 text-xs font-bold uppercase tracking-wide text-[#415457]">Log test transaction</p>
+          <div class="grid grid-cols-2 gap-2 sm:grid-cols-4 items-end">
+            <label class="text-[10px] font-semibold text-[#415457]">Type
+              <select id="fraudTxType" class="mt-1 w-full rounded-lg border border-[#DFDBD2] bg-white px-2 py-1 text-xs">
+                <option value="spice_loss_claim">Spice loss claim</option>
+                <option value="emergency_water_draw">Emergency water draw</option>
+                <option value="supply_requisition">Supply requisition</option>
+                <option value="fuel_advance">Fuel advance</option>
+              </select>
+            </label>
+            <label class="text-[10px] font-semibold text-[#415457]">Hex
+              <input id="fraudTxHex" type="text" value="3,2" class="mt-1 w-full rounded-lg border border-[#DFDBD2] bg-white px-2 py-1 text-xs font-mono" placeholder="e.g. 3,2" />
+            </label>
+            <label class="text-[10px] font-semibold text-[#415457]">Amount
+              <input id="fraudTxAmount" type="number" value="100" min="0" class="mt-1 w-full rounded-lg border border-[#DFDBD2] bg-white px-2 py-1 text-xs" />
+            </label>
+            <button id="btnLogTestTx" class="mt-1 sm:mt-0 rounded-lg bg-[#0A5C5E] px-3 py-1.5 text-xs font-bold text-white">Log</button>
+          </div>
+          <p id="fraudTxResult" class="mt-2 text-[10px] text-[#415457]"></p>
         </div>
       </section>
       <p class="px-1 text-[10px] leading-relaxed text-[#777777]">These are illustrative planning signals, not verified supply forecasts, financial investigations, or field instructions. Validate real telemetry and ledger data before operational use.</p>
@@ -698,6 +753,26 @@
           <span id="analyticsUpdated" class="text-[10px] font-medium text-[#415457]">Updated with current grid</span>
         </div>
         <div id="analyticsHotspots" class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5"></div>
+      </section>
+
+      <!-- OPERATIONS ANALYTICS CHARTS -->
+      <section class="panel p-5" aria-labelledby="analyticsOpsChartsTitle">
+        <h3 id="analyticsOpsChartsTitle" class="text-sm font-extrabold text-[#0B1E21]">Operations outlook</h3>
+        <p class="mt-1 text-[11px] text-[#415457]">Compact views of water depletion, spice yield allocation, and fraud flags by reason.</p>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div class="relative h-48 w-full min-h-[200px]">
+            <canvas id="analyticsWaterChart" role="img" aria-label="Cistern hours-to-depletion by outpost"></canvas>
+            <div id="analyticsWaterFallback" class="hidden h-full space-y-3 pt-2"></div>
+          </div>
+          <div class="relative h-48 w-full min-h-[200px]">
+            <canvas id="analyticsSpiceChart" role="img" aria-label="Spice yield active versus rerouted sites"></canvas>
+            <div id="analyticsSpiceFallback" class="hidden h-full space-y-3 pt-2"></div>
+          </div>
+          <div class="relative h-48 w-full min-h-[200px]">
+            <canvas id="analyticsFraudChart" role="img" aria-label="Fraud flags by transaction reason"></canvas>
+            <div id="analyticsFraudFallback" class="hidden h-full space-y-3 pt-2"></div>
+          </div>
+        </div>
       </section>
     </div>
 

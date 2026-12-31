@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { CONFIG } from "../js/config.js";
-import { computeRiskFromFeatures, effectiveRisk, rawSpikeForTremor } from "../js/model.js";
+import { computeRiskFromFeatures, effectiveRisk, activityIndex, rawSpikeForTremor } from "../js/model.js";
 import { getNeighbors, runAStar } from "../js/routing.js";
 import { parseSensorCsv, sanitizeCsvCell } from "../js/csv.js";
 import { clearPersistedState, readPersistedState, writePersistedState } from "../js/state.js";
@@ -63,6 +63,20 @@ test("computeRiskFromFeatures clamps the score and records transparent contribut
   };
   assert.equal(computeRiskFromFeatures(cell), 98);
   assert.deepEqual(cell.shap, { tremor: 52, hist: 24, temp: 12, moisture: 8, wind: 8 });
+});
+
+test("activityIndex sums the rounded risk components exactly", () => {
+  const cell = {
+    tremor: 10,
+    hist: 1,
+    temp: 100,
+    moisture: 0,
+    wind: 200,
+    windBlocked: false,
+  };
+  computeRiskFromFeatures(cell);
+  const components = Object.values(cell.shap).reduce((a, b) => a + b, 0);
+  assert.equal(activityIndex(cell), components);
 });
 
 test("sandworm raw signal stays above the filtered tremor", () => {
@@ -139,7 +153,17 @@ test("Track 2 fraud hooks flag low-risk emergency draws and loss claims", () => 
 });
 
 test("synthetic transaction ledger distinguishes low-risk claims from higher-risk activity", () => {
-  const rows = flagTransactions(DEMO_LEDGER, { "0,0": 19, "3,2": 51 });
+  const rows = flagTransactions(DEMO_LEDGER, {
+    "0,0": 19,
+    "3,2": 51,
+    "5,4": 70,
+    "1,1": 70,
+    "2,4": 70,
+    "4,1": 70,
+    "0,5": 70,
+    "6,2": 70,
+    "1,4": 70,
+  });
   assert.equal(rows[0].flagged, true);
   assert.equal(rows[1].flagged, false);
 });

@@ -55,7 +55,18 @@ export function validateCisternSnapshot(snapshot) {
 
 export function createOperationsDashboard({ document, getData, onChange = () => {}, downloadCsvFile, showToast }) {
   const cisterns = validateCisternSnapshot();
+  const dispositions = new Map(DEMO_LEDGER.map(tx => [tx.id, "pending"]));
+  let ledger = [...DEMO_LEDGER];
   const root = document.getElementById("viewOperations");
+
+  function getDisposition(id) {
+    return dispositions.get(id) || "pending";
+  }
+  function setDisposition(id, value) {
+    dispositions.set(id, value);
+    onChange();
+    render();
+  }
 
   function getResults() {
     const data = getData();
@@ -85,12 +96,38 @@ export function createOperationsDashboard({ document, getData, onChange = () => 
         getRisk: cell => riskByHex[cell.key],
       }),
     });
-    const transactions = flagTransactions(DEMO_LEDGER, riskByHex);
-    return { data, riskByHex, water, rankedSites, harvestPlan, transactions };
+    const transactions = flagTransactions(ledger, riskByHex);
+    const directPath = runAStar({ cells: data.cells, startKey: data.startKey, goalKey: data.goalKey, weightLambda: 0, getRisk: cell => riskByHex[cell.key] });
+    const safePath = runAStar({ cells: data.cells, startKey: data.startKey, goalKey: data.goalKey, weightLambda: data.lambdaWeight, getRisk: cell => riskByHex[cell.key] });
+    const pathRisk = path => path.length ? Math.max(...path.map(k => riskByHex[k])) : 0;
+    const directExp = pathRisk(directPath);
+    const safeExp = pathRisk(safePath);
+    const riskAvoided = Math.max(0, directExp - safeExp);
+    const lowestBuffer = Math.min(...water.cisterns.map(c => c.hoursToShortage === Infinity ? Number.MAX_VALUE : c.hoursToShortage));
+    const impactKpis = {
+      harvestersPaused: harvestPlan.action === "PAUSE" ? 1 : 0,
+      pipelinesFlagged: water.pipelines.filter(p => p.flagged).length,
+      lowestWaterBuffer: lowestBuffer === Number.MAX_VALUE ? null : lowestBuffer,
+      riskAvoided: riskAvoided,
+    };
+    // Water transfer: move water from the fullest cistern to the neediest (lowest %).
+    const byLevel = [...water.cisterns].sort((a, b) => b.level_l / b.capacity_l - a.level_l / a.capacity_l);
+    const donor = byLevel[0];
+    const receiver = byLevel[byLevel.length - 1];
+    let waterTransfer = null;
+    if (donor && receiver && donor.id !== receiver.id) {
+      const headroom = donor.level_l - Math.round(donor.capacity_l * 0.35);
+      const need = Math.round(receiver.capacity_l * 0.6) - receiver.level_l;
+      const amount = Math.max(0, Math.min(headroom, need));
+      if (amount > 0) {
+        waterTransfer = { donor: donor.id, donorOutpost: donor.outpost, receiver: receiver.id, receiverOutpost: receiver.outpost, amount };
+      }
+    }
+    return { data, riskByHex, water, rankedSites, harvestPlan, transactions, impactKpis, waterTransfer, directExp, safeExp };
   }
 
   function render() {
-    const { data, water, rankedSites, harvestPlan, transactions } = getResults();
+    const { data, water, rankedSites, harvestPlan, transactions, impactKpis, waterTransfer } = getResults();
     const shortages = water.cisterns.filter(cistern => cistern.shortageImminent).length;
     const flaggedPipelines = water.pipelines.filter(pipeline => pipeline.flagged).length;
     const flaggedTransactions = transactions.filter(transaction => transaction.flagged).length;
@@ -105,6 +142,22 @@ export function createOperationsDashboard({ document, getData, onChange = () => 
     document.getElementById("operationsHarvestAction").textContent = actionText;
     document.getElementById("operationsFraudCount").textContent =
       `${flaggedTransactions} / ${transactions.length}`;
+
+    // Live impact KPI strip
+    document.getElementById("opsImpactHarvesters").textContent = String(impactKpis.harvestersPaused);
+    document.getElementById("opsImpactPipelines").textContent = String(impactKpis.pipelinesFlagged);
+    document.getElementById("opsImpactWater").textContent = impactKpis.lowestWaterBuffer === null ? "∞" : impactKpis.lowestWaterBuffer.toFixed(1);
+    document.getElementById("opsImpactRisk").textContent = `${impactKpis.riskAvoided}/100`;
+
+    // Water transfer suggestion
+    const wtEl = document.getElementById("opsWaterTransfer");
+    if (waterTransfer) {
+      wtEl.textContent = `Move ${waterTransfer.amount} L from ${waterTransfer.donorOutpost} (${waterTransfer.donor}) to ${waterTransfer.receiverOutpost} (${waterTransfer.receiver}) to buffer the lowest cistern.`;
+      wtEl.className = "text-xs text-[#166534]";
+    } else {
+      wtEl.textContent = "No transfer needed: cisterns are balanced or no safe surplus is available.";
+      wtEl.className = "text-xs text-[#554C59]";
+    }
     document.getElementById("operationsCisterns").innerHTML = water.cisterns.map(cistern => {
       const percent = Math.round((cistern.level_l / cistern.capacity_l) * 100);
       const status = cistern.shortageImminent
@@ -162,17 +215,32 @@ export function createOperationsDashboard({ document, getData, onChange = () => 
         </tr>`;
     }).join("");
 
-    document.getElementById("operationsLedger").innerHTML = transactions.map(transaction => `
-      <tr class="${transaction.flagged ? "bg-[#FFF1F1]" : "bg-white"}">
+    document.getElementById("operationsLedger").innerHTML = transactions.map(transaction => {
+      const disposition = getDisposition(transaction.id);
+      const resolved = disposition !== "pending";
+      const toneMap = { pending: "border-[#DFDBD2] bg-white", approved: "border-[#35B96F]/30 bg-[#F3FBF6]", escalated: "border-[#C84B11]/30 bg-[#FDF0EA]", dismissed: "border-[#415457]/30 bg-[#F5F2EC]" };
+      const labelMap = { pending: transaction.flagged ? "REVIEW" : "CLEAR", approved: "APPROVED", escalated: "ESCALATED", dismissed: "DISMISSED" };
+      const tone = toneMap[disposition];
+      const label = labelMap[disposition];
+      let actionsHtml;
+      if (resolved) {
+        actionsHtml = `<span class="text-[9px] font-semibold text-[#415457]">${label}</span>`;
+      } else {
+        actionsHtml = `<div class="flex gap-1"><button data-tx-id="${escapeHtml(transaction.id)}" data-tx-disposition="approved" class="px-1.5 py-0.5 rounded border border-[#35B96F]/40 bg-[#35B96F]/10 text-[9px] font-bold text-[#166534] hover:bg-[#35B96F]/20">Approve</button><button data-tx-id="${escapeHtml(transaction.id)}" data-tx-disposition="escalated" class="px-1.5 py-0.5 rounded border border-[#C84B11]/40 bg-[#C84B11]/10 text-[9px] font-bold text-[#C84B11] hover:bg-[#C84B11]/20">Escalate</button><button data-tx-id="${escapeHtml(transaction.id)}" data-tx-disposition="dismissed" class="px-1.5 py-0.5 rounded border border-[#415457]/40 bg-[#415457]/10 text-[9px] font-bold text-[#415457] hover:bg-[#415457]/20">Dismiss</button></div>`;
+      }
+      return `
+      <tr class="${transaction.flagged && !resolved ? "bg-[#FFF1F1]" : "bg-white"}">
         <td class="px-3 py-2 font-mono text-[10px] font-bold text-[#252525]">${escapeHtml(transaction.id)}</td>
         <td class="px-3 py-2 text-xs text-[#252525]">${escapeHtml(transaction.type.replaceAll("_", " "))}</td>
         <td class="px-3 py-2 text-right text-xs text-[#252525]">${escapeHtml(transaction.hex_id)}</td>
         <td class="px-3 py-2 text-right text-xs text-[#252525]">${transaction.risk_score}/100</td>
         <td class="px-3 py-2 text-right text-xs text-[#252525]">${transaction.amount}</td>
-        <td class="px-3 py-2 text-right text-[10px] font-bold ${transaction.flagged ? "text-[#C92D3B]" : "text-[#166534]"}">${transaction.flagged ? "REVIEW" : "CLEAR"}</td>
-      </tr>`).join("");
+        <td class="px-3 py-2 text-right text-[10px] font-bold ${resolved ? "text-[#166534]" : (transaction.flagged ? "text-[#C92D3B]" : "text-[#166534]")}">${label}</td>
+        <td class="px-3 py-2 text-right">${actionsHtml}</td>
+      </tr>`;
+    }).join("");
     document.getElementById("operationsLedgerSummary").textContent =
-      `${flaggedTransactions} of ${transactions.length} synthetic transactions flagged for review.`;
+      `${flaggedTransactions} of ${transactions.length} synthetic transactions flagged for review · ${transactions.filter(t => getDisposition(t.id) !== "pending").length} resolved.`;
     document.getElementById("operationsStatus").textContent =
       `Updated from current hex risk scores · threshold ${data.alertThreshold}/100 · synthetic inputs`;
   }
@@ -239,12 +307,45 @@ export function createOperationsDashboard({ document, getData, onChange = () => 
 
   function bind() {
     root.addEventListener("change", handleInputChange);
+    root.addEventListener("click", event => {
+      const button = event.target.closest("[data-tx-id][data-tx-disposition]");
+      if (!button) return;
+      setDisposition(button.dataset.txId, button.dataset.txDisposition);
+    });
     document.getElementById("btnRecalculateOperations").addEventListener("click", render);
     document.getElementById("btnExportOperations").addEventListener("click", exportReport);
+    const btnLog = document.getElementById("btnLogTestTx");
+    const result = document.getElementById("fraudTxResult");
+    if (btnLog && result) {
+      btnLog.addEventListener("click", () => {
+        const type = document.getElementById("fraudTxType").value;
+        const hex = document.getElementById("fraudTxHex").value.trim();
+        const amount = Number(document.getElementById("fraudTxAmount").value);
+        if (!/^\d+,\d+$/.test(hex)) {
+          result.textContent = "Enter a valid hex like 3,2.";
+          result.className = "mt-2 text-[10px] text-[#C84B11]";
+          return;
+        }
+        if (!Number.isFinite(amount) || amount < 0) {
+          result.textContent = "Enter a valid non-negative amount.";
+          result.className = "mt-2 text-[10px] text-[#C84B11]";
+          return;
+        }
+        const id = `TX-TEST-${Date.now()}`;
+        const tx = Object.freeze({ id, type, hex_id: hex, amount });
+        ledger.push(tx);
+        dispositions.set(id, "pending");
+        result.textContent = `Logged ${id} (${type}, ${hex}, ${amount} L). It will appear on recalculate.`;
+        result.className = "mt-2 text-[10px] text-[#166534]";
+      });
+    }
   }
 
   function reset() {
     cisterns.splice(0, cisterns.length, ...DEMO_CISTERNS.map(cistern => ({ ...cistern })));
+    ledger.splice(0, ledger.length, ...DEMO_LEDGER.map(tx => ({ ...tx })));
+    dispositions.clear();
+    DEMO_LEDGER.forEach(tx => dispositions.set(tx.id, "pending"));
     render();
   }
 
@@ -256,6 +357,40 @@ export function createOperationsDashboard({ document, getData, onChange = () => 
   function snapshot() {
     return cisterns.map(({ id, level_l, burn_l_per_hour }) => ({ id, level_l, burn_l_per_hour }));
   }
+
+  function getLedger() {
+    return ledger.map(tx => ({ ...tx }));
+  }
+  function getDispositions() {
+    return Object.fromEntries(dispositions);
+  }
+  function setLedger(ledgerRows) {
+    if (Array.isArray(ledgerRows)) {
+      ledger.splice(0, ledger.length, ...ledgerRows.map(tx => ({ ...tx })));
+    }
+  }
+  function setDispositions(map) {
+    if (map && typeof map === "object") {
+      dispositions.clear();
+      for (const [id, value] of Object.entries(map)) {
+        dispositions.set(id, value);
+      }
+    }
+  }
+
+  return {
+    bind,
+    render,
+    reset,
+    restoreSnapshot,
+    snapshot,
+    validateSnapshot: validateCisternSnapshot,
+    getLedger,
+    getDispositions,
+    setLedger,
+    setDispositions,
+    getResults,
+  };
 
   return { bind, render, reset, restoreSnapshot, snapshot, validateSnapshot: validateCisternSnapshot };
 }

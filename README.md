@@ -93,15 +93,16 @@ Tests use Node's built-in `node:test` runner and cover CSV parsing/size validati
 
 ## Scoring and operational limits
 
-The preview uses deterministic, hand-weighted rules rather than a trained model. The activity index is:
+The preview uses deterministic, hand-weighted rules rather than a trained model. The risk score factors tremor, historical density, temperature, moisture, and filtered wind. The **activity index** is derived directly from the rounded risk-score components (tremor + historical density + temperature + moisture + wind), so the displayed activity score always equals the sum of its component contributions exactly.
 
-```text
-0.58 × risk score
-+ 0.27 × normalized tremor
-+ 0.15 × historical density
-```
+The routing cost is `cost(u→v) = dist + λ · risk_score(v)`. `Model & Method` describes the demo routing cost. Real-world use requires representative data, geographic/time alignment, calibration, independent validation, uncertainty reporting, security review, and human oversight.
 
-The risk score also factors in tremor, historical density, temperature, moisture, and filtered wind. `Model & Method` describes the demo routing cost. Real-world use requires representative data, geographic/time alignment, calibration, independent validation, uncertainty reporting, security review, and human oversight.
+### Track 2 additions (Operations & Analytics)
+
+- **Live Impact KPI strip:** Harvesters paused, pipelines flagged, lowest water buffer (hours), and direct-vs-safe route risk avoided.
+- **Water transfer card:** redistribution suggestion derived from editable cistern level (L) and burn rate (L/h).
+- **Fraud ledger:** 10 synthetic transactions with risk-based reasons, per-row Approve/Escalate/Dismiss dispositions, plus a log-test-transaction form.
+- **Analytics charts:** compact water hours-to-depletion, spice yield (active vs. rerouted), and fraud flags by reason views.
 
 ## Security notes
 

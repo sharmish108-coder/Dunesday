@@ -96,6 +96,7 @@ import { createOperationsDashboard } from "./track2/dashboard.js";
         alertThreshold,
         lambdaWeight,
         startKey: START_KEY,
+        goalKey: GOAL_KEY,
       }),
       onChange: scheduleStatePersistence,
       downloadCsvFile,
@@ -161,6 +162,9 @@ import { createOperationsDashboard } from "./track2/dashboard.js";
     let signalChart = null;
     let analyticsRiskChart = null;
     let analyticsZonesChart = null;
+    let analyticsWaterChart = null;
+    let analyticsSpiceChart = null;
+    let analyticsFraudChart = null;
     let alertSeverityChart = null;
     let tickCount = 0;
     const analyticsThresholdGuide = {
@@ -586,6 +590,7 @@ import { createOperationsDashboard } from "./track2/dashboard.js";
         </button>
       `).join("");
       renderAnalyticsCharts(data, bands, topZones);
+      renderOpsCharts(operationsDashboard.getResults());
       document.getElementById("analyticsUpdated").textContent =
         `Source: ${importedDataName || "synthetic demo grid"} · updates with the current grid`;
     }
@@ -666,6 +671,91 @@ import { createOperationsDashboard } from "./track2/dashboard.js";
         },
         plugins: [analyticsThresholdGuide]
       });
+    }
+
+    function renderOpsCharts(ops) {
+      const { water, rankedSites, transactions } = ops;
+      const analyticsView = document.getElementById("viewAnalytics");
+      if (!analyticsView || analyticsView.classList.contains("hidden")) return;
+
+      const waterCanvas = document.getElementById("analyticsWaterChart");
+      const waterFallback = document.getElementById("analyticsWaterFallback");
+      if (typeof Chart === "function") {
+        analyticsWaterChart = updateDataChart(analyticsWaterChart, waterCanvas, {
+          type: "bar",
+          data: {
+            labels: water.cisterns.map(c => escapeHtml(c.outpost)),
+            datasets: [{
+              label: "Hours to shortage",
+              data: water.cisterns.map(c => c.hoursToShortage === Infinity ? null : Number(c.hoursToShortage.toFixed(1))),
+              backgroundColor: water.cisterns.map(c => c.shortageImminent ? "#F04452" : "#35B96F"),
+            }]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false, animation: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, title: { display: true, text: "Hours" } } }
+          }
+        });
+        waterCanvas.classList.remove("hidden");
+        waterFallback.classList.add("hidden");
+      } else {
+        waterCanvas.classList.add("hidden");
+        waterFallback.classList.remove("hidden");
+        waterFallback.innerHTML = water.cisterns.map(c => `<div class="mb-1 flex justify-between text-[10px]"><span>${escapeHtml(c.outpost)}</span><span>${c.hoursToShortage === Infinity ? "\u221e" : c.hoursToShortage.toFixed(1)} h</span></div>`).join("");
+      }
+
+      const spiceCanvas = document.getElementById("analyticsSpiceChart");
+      const spiceFallback = document.getElementById("analyticsSpiceFallback");
+      if (typeof Chart === "function") {
+        analyticsSpiceChart = updateDataChart(analyticsSpiceChart, spiceCanvas, {
+          type: "bar",
+          data: {
+            labels: rankedSites.map(s => escapeHtml(s.id)),
+            datasets: [{
+              label: "Yield",
+              data: rankedSites.map(s => s.spice_yield),
+              backgroundColor: rankedSites.map(s => {
+                if (s.risk_score >= ops.data.alertThreshold) return "#F04452";
+                if (ops.harvestPlan.target?.id === s.id) return "#166534";
+                return "#FFD600";
+              }),
+            }]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false, animation: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, title: { display: true, text: "Yield" } } }
+          }
+        });
+        spiceCanvas.classList.remove("hidden");
+        spiceFallback.classList.add("hidden");
+      } else {
+        spiceCanvas.classList.add("hidden");
+        spiceFallback.classList.remove("hidden");
+        spiceFallback.innerHTML = rankedSites.map(s => `<div class="mb-1 flex justify-between text-[10px]"><span>${escapeHtml(s.id)}</span><span>${s.spice_yield}</span></div>`).join("");
+      }
+
+      const fraudCanvas = document.getElementById("analyticsFraudChart");
+      const fraudFallback = document.getElementById("analyticsFraudFallback");
+      const flagged = transactions.filter(t => t.flagged).length;
+      const clear = transactions.length - flagged;
+      if (typeof Chart === "function") {
+        analyticsFraudChart = updateDataChart(analyticsFraudChart, fraudCanvas, {
+          type: "doughnut",
+          data: {
+            labels: ["Flagged", "Clear"],
+            datasets: [{ data: [flagged, clear], backgroundColor: ["#C84B11", "#166534"], borderColor: "#FFFFFF", borderWidth: 4 }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } } }
+        });
+        fraudCanvas.classList.remove("hidden");
+        fraudFallback.classList.add("hidden");
+      } else {
+        fraudCanvas.classList.add("hidden");
+        fraudFallback.classList.remove("hidden");
+        fraudFallback.innerHTML = `<div class="mb-1 flex justify-between text-[10px]"><span>Flagged</span><span>${flagged}</span></div><div class="mb-1 flex justify-between text-[10px]"><span>Clear</span><span>${clear}</span></div>`;
+      }
     }
 
     function updateDataChart(chart, canvas, config) {
