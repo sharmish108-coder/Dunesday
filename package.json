@@ -1,0 +1,12 @@
+{
+  "name": "dunewatch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:css": "tailwindcss --config tailwind.config.cjs --input styles/tailwind.css --output dunewatch.utilities.css --minify",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

@@ -716,15 +716,3 @@ body [class*="hover:bg-[#e8e3d9]"]:hover {
     transition-duration: 0.01ms !important;
   }
 }
-
-.text-xs { font-size: 0.975rem !important; }
-.text-sm { font-size: 1.1375rem !important; }
-.text-base { font-size: 1.3rem !important; }
-.text-lg { font-size: 1.4625rem !important; }
-.text-xl { font-size: 1.625rem !important; }
-.text-2xl { font-size: 1.95rem !important; }
-.text-3xl { font-size: 2.4375rem !important; }
-[class~="text-[9px]"] { font-size: 11.7px !important; }
-[class~="text-[10px]"] { font-size: 13px !important; }
-[class~="text-[11px]"] { font-size: 14.3px !important; }
-[class~="sm:text-2xl"] { font-size: 1.95rem !important; }

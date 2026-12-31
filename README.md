@@ -4,61 +4,94 @@
 
 **PROTOTYPE: https://dunesday-1jh9.vercel.app/**
 
-DUNEWATCH is a browser-based environmental monitoring demo. It combines a grid of sensor readings with transparent heuristic scores, an interactive risk map, scenario simulations, and route planning.
+DUNEWATCH is a browser-based environmental monitoring prototype. It combines sensor features with transparent heuristic scores, an interactive hex grid, scenario simulations, and risk-weighted A* route planning.
 
 ![Illustration of the DUNEWATCH Sector 4 terrain grid, sensor points, and route](./dunewatch-analytics-landscape.svg)
 
-> **Demo notice:** The default dataset and scenarios are synthetic. Scores are heuristic indices from 0–100, not calibrated probabilities, live forecasts, or operational warnings.
-
-## What you can do
-
-- Inspect a 7 × 6 environmental risk grid and switch between risk, activity, tremor, and sensor coverage layers.
-- Compare the direct path with a risk-weighted A* route, then adjust convoy safety priority and score thresholds.
-- Scrub the forecast timeline to explore simulated threat drift.
-- Run tremor, wind-filter, dust-outage, and sandworm scenarios; review the resulting signals and route changes.
-- Import a local sensor CSV, inspect risk analytics, and review or export session alerts.
-- Export the current risk grid and an analytics snapshot.
+> **Prototype notice:** Default readings and scenarios are synthetic. Scores are illustrative indices from 0–100, not calibrated probabilities, live forecasts, or operational warnings.
 
 ## Run locally
 
-No package installation or build step is required. From the repository directory, start a static web server:
+The application runs as static files; no backend or build step is needed to use the checked-in assets:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-On Windows, use `py -m http.server 8000`. Then open:
+On Windows, use `py -m http.server 8000`. Open <http://localhost:8000/dunewatch_environmental_threat_prediction_mvp.html>.
 
-<http://localhost:8000/dunewatch_environmental_threat_prediction_mvp.html>
+Tailwind utilities are compiled into the local `dunewatch.utilities.css`, so the layout and theme work offline. Chart.js and Google Fonts are pinned/loaded from CDNs; if they are unavailable, the app uses local font fallbacks and chart fallbacks. A network connection is needed for those optional enhancements.
 
-The page loads Tailwind CSS, Chart.js, and fonts from CDNs, so an internet connection is needed for the complete presentation. The signal and analytics charts include basic fallbacks if Chart.js is unavailable.
+## Use the prototype
+
+1. **Command Map:** Inspect a zone and switch between threat risk, sandworm activity, tremor, and sensor coverage layers.
+2. **Scenarios:** Trigger tremor, wind-filter, dust-outage, or sandworm cases to see scores, alerts, and routes respond.
+3. **Import data:** Download the CSV template, fill it with readings, and import it locally in the browser.
+4. **Route planning:** Set start and destination zones, adjust convoy safety priority, and compare the direct and risk-weighted routes. Forecast controls model simulated threat drift.
+5. **Analytics and Alerts:** Review grid summaries, hotspots, event counts, search/filter alerts, acknowledge events, and export results.
+6. **Reset:** **Reset to Demo Defaults** clears imported readings, saved settings, and alert history.
+
+Imported data, thresholds, active scenarios, route settings, and alerts persist in the current browser's `localStorage`. This is device/browser-local state, not a shared database or server upload.
 
 ## Import sensor data
 
-Select **Choose File** or **Import Sensor CSV** on the Command Map. Required headers:
+Required headers:
 
 ```csv
 column,row,tremor_sigma,wind_kmh,temp_c,moisture,historical_density
 3,2,3.8,24,43,0.26,0.52
 ```
 
-Coordinates use columns `0–6` and rows `0–5`. Each coordinate may appear only once. Values must be within these ranges:
+Columns are integers `0–6`; rows are integers `0–5`; each coordinate may occur only once. Valid ranges are tremor `0–10`, wind `0–200 km/h`, temperature `-100–100 °C`, moisture `0–1`, and historical density `0–1`. Optional columns are `cell_id` and `sensor_status` (`LIVE` or `INTERPOLATED`). At least one row must be `LIVE`; missing zones are estimated from neighboring readings. Files are limited to 1 MB and are processed in the browser.
 
-| Field | Valid values |
-| --- | --- |
-| `column` | Integer, 0–6 |
-| `row` | Integer, 0–5 |
-| `tremor_sigma` | 0–10 |
-| `wind_kmh` | 0–200 |
-| `temp_c` | -100–100 |
-| `moisture` | 0–1 |
-| `historical_density` | 0–1 |
+## Architecture
 
-Optional columns are `cell_id` and `sensor_status` (`LIVE` or `INTERPOLATED`). At least one row must be `LIVE`; missing grid cells are estimated from neighboring readings. CSV files are limited to 1 MB and are processed in the browser, not uploaded.
+```text
+.
+├── dunewatch_environmental_threat_prediction_mvp.html
+├── dunewatch.app.js                 # ES-module browser entry point
+├── dunewatch.utilities.css          # checked-in, compiled Tailwind utilities
+├── dunewatch.styles.css             # authored design system and responsive rules
+├── assets/                          # local JPEG page imagery
+├── js/
+│   ├── config.js                    # grid, scoring, threshold, and CSV settings
+│   ├── csv.js                       # CSV parser and safe CSV cell serializer
+│   ├── main.js                      # app orchestration and event handling
+│   ├── map-renderer.js              # hex-grid canvas drawing and hit-test geometry
+│   ├── model.js                     # feature scores and forecast risk
+│   ├── render.js                    # safe summaries and alert rendering
+│   ├── routing.js                  # hex-grid neighbors and A*
+│   ├── state.js                    # versioned localStorage operations
+│   ├── ui.js                       # view navigation
+│   └── track2/                     # independent Track 2 domain hooks
+├── styles/tailwind.css              # Tailwind source directives
+├── tailwind.config.cjs
+└── tests/core.test.js
+```
 
-## How scores work
+The Track 2 modules are pure, data-in/data-out hooks that accept the same per-hex `risk_score` map:
 
-The preview uses deterministic, hand-weighted rules rather than a trained machine-learning model. The activity index is displayed as:
+- `water.js`: cistern burn-rate/time-to-shortage estimates and pipeline high-threat crossings.
+- `extraction.js`: spice yield minus risk-weighted cost and fuel, with pause/reroute planning through a supplied A* route callback.
+- `fraud.js`: synthetic transaction examples and low-risk loss-claim/emergency-draw flags.
+
+These are domain hooks, not finished dashboard pages or a connected backend. They can accept data fetched from a future FastAPI service without changing their scoring interfaces.
+
+## Build CSS and run tests
+
+Node.js 20+ is only required to rebuild styles and run the test suite:
+
+```sh
+npm install
+npm run build:css
+npm test
+```
+
+Tests use Node's built-in `node:test` runner and cover CSV parsing/size validation, formula-safe CSV serialization, scoring and forecast decay, risk-weighted A*, persistence helpers, and Track 2 hooks.
+
+## Scoring and operational limits
+
+The preview uses deterministic, hand-weighted rules rather than a trained model. The activity index is:
 
 ```text
 0.58 × risk score
@@ -66,15 +99,11 @@ The preview uses deterministic, hand-weighted rules rather than a trained machin
 + 0.15 × historical density
 ```
 
-The map’s risk score also factors in tremor, historical density, temperature, moisture, and filtered wind signals. See **Model & Method** in the app for the routing cost and a visual breakdown of the demo weights. Field use would require calibrated local data, independent validation, and human review.
+The risk score also factors in tremor, historical density, temperature, moisture, and filtered wind. `Model & Method` describes the demo routing cost. Real-world use requires representative data, geographic/time alignment, calibration, independent validation, uncertainty reporting, security review, and human oversight.
 
-## Project files
+## Security notes
 
-| File | Purpose |
-| --- | --- |
-| `dunewatch_environmental_threat_prediction_mvp.html` | App structure, navigation, and page content |
-| `dunewatch.app.js` | Grid model, scenarios, routing, analytics, and exports |
-| `dunewatch.styles.css` | Shared theme, layout, and responsive styling |
-| `dunewatch-logo.png` | DUNEWATCH brand mark |
-| `dunewatch-analytics-landscape.svg` | Analytics page illustration |
-| `dunewatch-alert-radar.svg` | Alerts page illustration |
+- HTML uses a restrictive Content Security Policy; the pinned Chart.js CDN script has Subresource Integrity.
+- Page images and the Tailwind utility build are local.
+- CSV imports are size-limited and validated; exported text cells are protected against spreadsheet formula injection.
+- Persisted state is validated before restoring and remains local to the browser profile.
