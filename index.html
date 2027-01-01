@@ -14,84 +14,84 @@
   <link rel="stylesheet" href="dunewatch.styles.css" />
 </head>
 <body class="min-h-screen antialiased">
-
   <!-- TOP NAVIGATION -->
-  <header class="sticky top-0 z-30 border-b border-[#DFDBD2] bg-[#FAF7F1]/95 backdrop-blur">
-    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <div class="flex items-center gap-3">
-      <img src="dunewatch-logo.png" alt="" aria-hidden="true" width="46" height="46" class="site-logo" />
-        <div>
-          <div class="flex items-center gap-2">
-          <h1 class="sr-only">DUNEWATCH</h1>
-            <span class="hidden rounded-full border border-[#0A5C5E]/30 bg-[#E8F4F3] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0A5C5E] sm:inline-flex">
-              Arrakis Pulse · Sector 4
-            </span>
-          </div>
-          <p class="text-[11px] font-medium text-[#415457]">
-          Environmental sensor fusion · Threat monitoring
-          </p>
+  <header class="sticky top-0 z-40 border-b border-[#DDD3C2] bg-[#FAF5EC]">
+    <div class="site-header-inner mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-6 py-4 sm:px-8">
+      <!-- BRAND -->
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="dunewatch-logo.png" alt="" aria-hidden="true" width="40" height="40" class="brand-logo" />
+        <div class="flex flex-col leading-tight min-w-0">
+          <span class="brand-wordmark text-[#1F1914]">dunewatch</span>
+          <span class="brand-sub text-[#ffffff]">Environmental threat monitoring · Sector 4</span>
         </div>
+        <span class="brand-pill flex-shrink-0 inline-flex items-center gap-1.5 rounded-full border border-[#DDD3C2]/40 bg-[#FAF5EC]/80 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#6F8773]">
+          <span class="h-1 w-1 rounded-full bg-[#EFC851]"></span>
+          LIVE · Sector 4
+        </span>
       </div>
 
-      <div class="flex items-center gap-2">
-        <nav class="flex rounded-xl border border-[#DFDBD2] bg-white p-1" aria-label="Primary">
-          <button id="tabMap" class="btn rounded-lg bg-[#0A5C5E] px-3 py-1.5 text-xs font-semibold text-white" aria-label="Command Map" aria-current="page">
-            <span class="hidden sm:inline">Command Map</span><span class="sm:hidden">Map</span>
-          </button>
-          <button id="tabAnalytics" class="btn rounded-lg px-3 py-1.5 text-xs font-semibold text-[#415457] hover:bg-[#FAF7F1]">
-            Analytics
-          </button>
-          <button id="tabAlerts" class="btn rounded-lg px-3 py-1.5 text-xs font-semibold text-[#415457] hover:bg-[#FAF7F1]">
-            Alerts
-          </button>
-          <button id="tabOperations" class="btn rounded-lg px-3 py-1.5 text-xs font-semibold text-[#415457] hover:bg-[#FAF7F1]" aria-label="Operations">
-            <span class="hidden sm:inline">Operations</span><span class="sm:hidden">Ops</span>
-          </button>
-          <button id="tabModel" class="btn rounded-lg px-3 py-1.5 text-xs font-semibold text-[#415457] hover:bg-[#FAF7F1]" aria-label="Model and Method">
-            <span class="hidden sm:inline">Model &amp; Method</span><span class="sm:hidden">Method</span>
-          </button>
-        </nav>
+      <!-- PRIMARY NAVIGATION -->
+      <nav class="flex items-center gap-1.5 rounded-xl border border-[#DDD3C2] bg-[#FFFFFF] px-1" aria-label="Primary">
+        <button id="tabMap" class="btn rounded-lg bg-[#D96B27] px-3 py-1.5 text-xs font-semibold text-white" aria-label="Command Map" aria-current="page">
+          <span class="hidden sm:inline">Command Map</span><span class="sm:hidden">Map</span>
+        </button>
+        <button id="tabAnalytics" class="btn rounded-lg px-3 py-1.5 text-xs font-semibold text-[#44403C] hover:bg-[#FAF5EC] hover:text-[#1F1914]">
+          Analytics
+        </button>
+        <button id="tabAlerts" class="btn rounded-lg px-3 py-1.5 text-xs font-semibold text-[#44403C] hover:bg-[#FAF5EC] hover:text-[#1F1914]">
+          Alerts
+        </button>
+        <button id="tabOperations" class="btn rounded-lg px-3 py-1.5 text-xs font-semibold text-[#44403C] hover:bg-[#FAF5EC] hover:text-[#1F1914]" aria-label="Operations">
+          <span class="hidden sm:inline">Operations</span><span class="sm:hidden">Ops</span>
+        </button>
+        <button id="tabModel" class="btn rounded-lg px-3 py-1.5 text-xs font-semibold text-[#44403C] hover:bg-[#FAF5EC] hover:text-[#1F1914]" aria-label="Model and Method">
+          <span class="hidden sm:inline">Model &amp; Method</span><span class="sm:hidden">Method</span>
+        </button>
+      </nav>
 
-        <button id="btnSound" class="btn rounded-xl border border-[#DFDBD2] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#415457] hover:bg-[#FAF7F1]" title="Toggle synthesized alert tones">
+      <!-- ACTIONS -->
+      <div class="flex items-center gap-2.5">
+        <button id="btnSound" class="btn rounded-lg border border-[#C4B9A8] bg-[#FFFFFF] px-3 py-2 text-xs font-semibold text-[#374151] hover:bg-[#FAF5EC] hover:text-[#111827]" title="Toggle synthesized alert tones">
           Sound: Off
         </button>
-
-        <button id="btnLiveToggle" class="btn flex items-center gap-1.5 rounded-xl border border-[#0A5C5E]/40 bg-[#E8F4F3] px-3 py-1.5 text-xs font-semibold text-[#0A5C5E]" aria-pressed="true">
-          <span id="liveDot" class="badge-pulse h-2 w-2 rounded-full bg-[#0A5C5E]"></span>
+        <button id="btnLiveToggle" class="btn flex items-center gap-2 rounded-lg border border-[#C4B9A8] bg-[#FFFFFF] px-3 py-2 text-xs font-semibold text-[#374151] hover:bg-[#FAF5EC]" aria-pressed="true">
+          <span id="liveDot" class="badge-pulse h-2 w-2 rounded-full bg-[#D97706]"></span>
           <span id="liveLabel">Demo Feed</span>
         </button>
+        <button id="btnResetDemo" class="btn rounded-full border border-[#C85A17] bg-transparent px-3 py-1.5 text-xs font-semibold text-[#C85A17] hover:bg-[#C85A17] hover:text-white">Reset Demo ↗</button>
       </div>
     </div>
   </header>
 
   <!-- MAIN CONTENT -->
-  <main class="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5">
+  <main class="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-16">
 
     <!-- CINEMATIC DUNESDAY HERO BANNER -->
-    <section id="mapHero" class="relative mb-4 overflow-hidden rounded-2xl border border-[#0B1E21]/20 shadow-md">
-      <img src="assets/dune-hero.jpg" alt="Desert sand dunes under a glowing solar eclipse at dusk" class="h-32 w-full object-cover object-center sm:h-36" />
-      <div class="absolute inset-0 bg-gradient-to-r from-[#0B1E21]/92 via-[#0B1E21]/68 to-transparent"></div>
-      <div class="absolute inset-0 flex flex-col justify-center px-5 py-4 sm:px-7">
+    <section id="mapHero" class="relative mb-[10px] overflow-hidden rounded-2xl border border-[#0B1E21]/20 shadow-md">
+      <img src="assets/dune-hero.jpg" alt="Desert sand dunes under a glowing solar eclipse at dusk" class="h-52 w-full object-cover object-center sm:h-64" />
+      <!-- <div class="absolute inset-0 bg-black/50"></div> -->
+      <!-- <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent"></div> -->
+      <div class="hero-text-group absolute inset-0 flex flex-col justify-center px-5 py-4 sm:px-7">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="rounded-full border border-[#F2C97D]/50 bg-[#0B1E21]/70 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#F2C97D]">
-            Environmental Threat Monitoring
+          <span class="hero-eyebrow inline-flex items-center rounded-full bg-emerald-950/80 border border-amber-300/35 px-3 py-1 text-xs font-medium tracking-wider text-amber-200 backdrop-blur-sm">
+            ENVIRONMENTAL THREAT MONITORING
           </span>
-          <span class="rounded-full border border-[#6CDFD6]/40 bg-[#0A5C5E]/80 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+          <span class="rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white" style="background: rgba(10,92,94,0.82); border: 1px solid rgba(108,223,214,0.45); backdrop-filter: blur(4px);">
             Arrakis Pulse – The Spice &amp; Sand Protocol
           </span>
         </div>
-        <h2 class="mt-2 max-w-2xl text-xl font-extrabold leading-tight tracking-tight text-white sm:text-2xl">
+        <h2 class="mt-2 max-w-2xl text-xl font-extrabold leading-tight tracking-tight text-white sm:text-2xl" style="text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);">
           Monitor environmental risk <span class="text-[#F2C97D]">and plan safer routes.</span>
         </h2>
-        <p class="mt-1 max-w-xl text-xs font-medium text-[#E5ECEC]">
+        <p class="hero-subtitle mt-2 inline-block max-w-xl rounded-lg border border-white/10 bg-black/55 px-3.5 py-1.5 text-sm font-medium text-amber-50/95 backdrop-blur-sm">
           Explore a simulated environmental risk model, sensor signals, and risk-aware convoy routing.
         </p>
-        <div class="mt-2.5 hidden flex-wrap items-center gap-2 text-[10px] font-semibold text-white/95 sm:flex">
-          <span class="rounded-full bg-white/15 px-2.5 py-0.5 backdrop-blur-sm">① Click any map zone</span>
-          <span class="text-[#F2C97D]">→</span>
-          <span class="rounded-full bg-white/15 px-2.5 py-0.5 backdrop-blur-sm">② Run a threat scenario below</span>
-          <span class="text-[#F2C97D]">→</span>
-          <span class="rounded-full bg-white/15 px-2.5 py-0.5 backdrop-blur-sm">③ Watch the convoy reroute</span>
+        <div class="mt-3 hidden flex-wrap items-center gap-2 text-[11px] font-semibold text-white sm:flex">
+          <span class="rounded-full px-3 py-1" style="background: rgba(15,12,10,0.78); border: 1px solid rgba(255,248,240,0.2); backdrop-filter: blur(4px);">① Click any map zone</span>
+          <span class="text-[#F2C97D] font-bold">→</span>
+          <span class="rounded-full px-3 py-1" style="background: rgba(15,12,10,0.78); border: 1px solid rgba(255,248,240,0.2); backdrop-filter: blur(4px);">② Run a threat scenario below</span>
+          <span class="text-[#F2C97D] font-bold">→</span>
+          <span class="rounded-full px-3 py-1" style="background: rgba(15,12,10,0.78); border: 1px solid rgba(255,248,240,0.2); backdrop-filter: blur(4px);">③ Watch the convoy reroute</span>
         </div>
       </div>
     </section>
@@ -100,47 +100,48 @@
     <section id="scenarioControls" class="mb-4 overflow-hidden rounded-2xl border border-[#DFDBD2] bg-white shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-[#415457]">Try Demo:</span>
-          <button id="btnSpike" class="btn rounded-xl bg-[#C84B11] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-[#a93c0a]">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#44403C]">Try Demo:</span>
+          <button id="btnSpike" class="btn scenario-btn rounded-xl bg-[#C85A17] px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#A84810] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C85A17]">
             1. Trigger Tremor Alert
           </button>
-          <button id="btnWind" class="btn rounded-xl border border-[#C68B2C]/60 bg-[#FDF6E6] px-3 py-1.5 text-xs font-semibold text-[#8c5e14] hover:bg-[#faeccb]">
+          <button id="btnWind" class="btn scenario-btn rounded-xl border border-[#B7791F] bg-[#FEF6E4] px-3 py-2 text-xs font-semibold text-[#7A4B00] hover:bg-[#C85A17] hover:text-white hover:border-[#C85A17]">
             2. Test Wind Filter
           </button>
-          <button id="btnDropout" class="btn rounded-xl border border-[#415457]/25 bg-[#F5F2EC] px-3 py-1.5 text-xs font-semibold text-[#0B1E21] hover:bg-[#e8e3d9]">
+          <button id="btnDropout" class="btn scenario-btn rounded-xl border border-[#6B7280] bg-[#F5F2EC] px-3 py-2 text-xs font-semibold text-[#1F2937] hover:bg-[#C85A17] hover:text-white hover:border-[#C85A17]">
             3. Simulate Dust Outage
           </button>
-          <button id="btnSandworm" class="btn rounded-xl border border-[#C84B11] bg-[#FDF0EA] px-3 py-1.5 text-xs font-bold text-[#C84B11] hover:bg-[#C84B11]">
+          <button id="btnSandworm" class="btn scenario-btn rounded-xl border border-[#C85A17] bg-[#FDF0EA] px-3 py-2 text-xs font-bold text-[#B45309] hover:bg-[#C85A17] hover:text-white">
             4. Trigger Sandworm Alert
           </button>
-          <button id="btnReset" class="btn rounded-xl border border-[#DFDBD2] bg-white px-3 py-1.5 text-xs font-semibold text-[#415457] hover:bg-[#FAF7F1]" title="Clear imported data, saved settings, and alert history">
+          <button id="btnReset" class="btn rounded-xl border border-[#9CA3AF] bg-white px-3 py-2 text-xs font-semibold text-[#374151] hover:bg-[#F3F4F6] hover:text-[#111827]" title="Clear imported data, saved settings, and alert history">
             Reset to Demo Defaults
           </button>
         </div>
-        <div id="scenarioPill" class="rounded-full bg-[#E8F4F3] px-3 py-1 text-[11px] font-bold text-[#0A5C5E]">
+        <div id="scenarioPill" class="rounded-full border border-[#0A5C5E]/25 bg-[#D9EEEC] px-3 py-1.5 text-xs font-bold tracking-wide text-[#0A5C5E]">
           BASELINE PATROL
         </div>
       </div>
-      <div id="liveSummaryBar" class="border-t border-[#EFECE5] bg-[#FAF7F1] px-4 py-2 text-xs font-medium text-[#415457]">
-        <strong class="text-[#0A5C5E]">Demo Status:</strong> All 42 simulated zones are reporting normally. The risk-weighted route currently runs from <strong>Alpha</strong> to <strong>Ridge B</strong>.
+      <div id="liveSummaryBar" class="flex items-start gap-3 border-l-4 border-l-[#0A5C5E] border-t border-[#D7EDEA] bg-[#ECF7F5] px-4 py-3 text-sm font-medium text-[#1F2937]" role="status" aria-live="polite">
+        <span class="mt-0.5 inline-flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[#0A5C5E] text-[11px] font-bold text-white">i</span>
+        <p class="min-w-0 flex-1"><strong class="text-[#0A5C5E]">Demo Status:</strong> All 42 simulated zones are reporting normally. The risk-weighted route currently runs from <strong>Alpha</strong> to <strong>Ridge B</strong>.</p>
       </div>
     </section>
 
-    <section id="dataImportPanel" class="panel mb-4 flex flex-wrap items-center justify-between gap-3 p-4" aria-labelledby="dataImportTitle">
+    <section id="dataImportPanel" class="panel mb-4 flex flex-wrap items-center justify-between gap-4 p-5" aria-labelledby="dataImportTitle">
       <div>
         <h2 id="dataImportTitle" class="text-sm font-bold text-[#0B1E21]">Bring Your Environmental Data</h2>
-        <p class="mt-0.5 text-[11px] text-[#415457]">Import a local CSV to explore your sensor data. Files are processed in this browser and are not uploaded.</p>
-        <p class="mt-1 text-[10px] text-[#415457]">Required: column, row, tremor_sigma, wind_kmh, temp_c, moisture, historical_density. Coordinates: columns 0–6, rows 0–5. Optional: cell_id, sensor_status.</p>
+        <p class="mt-0.5 text-xs text-[#44403C]">Import a local CSV to explore your sensor data. Files are processed in this browser and are not uploaded.</p>
+        <p class="mt-1 text-xs text-[#44403C]">Required: column, row, tremor_sigma, wind_kmh, temp_c, moisture, historical_density. Coordinates: columns 0–6, rows 0–5. Optional: cell_id, sensor_status.</p>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="data-import-actions flex flex-wrap items-center justify-end gap-2">
         <input id="environmentCsvInput" type="file" accept=".csv,text/csv" class="sr-only" />
         <button id="btnImportCsv" class="btn rounded-xl bg-[#0A5C5E] px-3 py-2 text-xs font-bold text-white hover:bg-[#08484a]">
           Import Sensor CSV
         </button>
-        <button id="btnDownloadTemplate" class="btn rounded-xl border border-[#DFDBD2] bg-white px-3 py-2 text-xs font-semibold text-[#415457] hover:bg-[#FAF7F1]">
+        <button id="btnDownloadTemplate" class="btn rounded-xl border border-[#DFDBD2] bg-white px-3 py-2 text-xs font-semibold text-[#44403C] hover:bg-[#FAF7F1]">
           Download Template
         </button>
-        <span id="csvImportStatus" class="basis-full whitespace-nowrap overflow-hidden text-ellipsis text-right text-[10px] text-[#415457]" role="status">Demo dataset active</span>
+        <span id="csvImportStatus" class="csv-import-status inline-flex items-center rounded-full border border-[#DDD3C2] bg-[#FAF5EC] px-2.5 py-1 text-[10px] font-medium text-[#44403C]" role="status">Demo dataset active</span>
       </div>
     </section>
 
@@ -148,41 +149,41 @@
     <div id="viewMap" class="space-y-4">
 
       <!-- KPI STRIP -->
-      <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div class="panel p-3.5">
-          <p class="text-[11px] font-semibold uppercase tracking-wide text-[#415457]">Peak Zone Risk Score</p>
-          <div class="mt-1 flex items-baseline justify-between">
+      <div id="mapKpiGrid" class="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4">
+        <div class="panel map-kpi-card h-full p-4">
+          <p class="map-kpi-title text-[11px] font-semibold uppercase tracking-wide text-[#44403C]">Peak Zone Risk Score</p>
+          <div class="map-kpi-metrics mt-1 flex min-h-10 items-center justify-between gap-2">
             <span id="kpiPeakRisk" class="text-2xl font-extrabold text-[#0B1E21]">51/100</span>
-            <span id="kpiPeakCell" class="text-[11px] font-semibold text-[#415457]">H3_8842a9f</span>
+            <span id="kpiPeakCell" class="map-kpi-secondary rounded-lg bg-[#FAF5EC] px-2 py-1 text-[10px] font-semibold text-[#44403C]">H3_8842a9f</span>
           </div>
-          <p id="kpiPeakStatus" class="mt-0.5 text-[11px] font-semibold text-[#0A5C5E]">WATCH · Relative score elevated</p>
+          <p id="kpiPeakStatus" class="map-kpi-helper mt-0.5 text-[11px] font-semibold text-[#D96B27]">WATCH · Relative score elevated</p>
         </div>
 
-        <div class="panel p-3.5">
-          <p class="text-[11px] font-semibold uppercase tracking-wide text-[#415457]">Active High-Risk Zones</p>
-          <div class="mt-1 flex items-baseline justify-between">
+        <div class="panel map-kpi-card h-full p-4">
+          <p class="map-kpi-title text-[11px] font-semibold uppercase tracking-wide text-[#44403C]">Active High-Risk Zones</p>
+          <div class="map-kpi-metrics mt-1 flex min-h-10 items-center justify-between gap-2">
             <span id="kpiHighCount" class="text-2xl font-extrabold text-[#0B1E21]">0</span>
-            <span id="kpiThreshLabel" class="text-[11px] font-semibold text-[#415457]">≥ 70 score</span>
+            <span id="kpiThreshLabel" class="map-kpi-secondary rounded-lg bg-[#FAF5EC] px-2 py-1 text-[10px] font-semibold text-[#44403C]">≥ 70 score</span>
           </div>
-          <p class="mt-0.5 text-[11px] text-[#415457]">Out of 42 H3 hex sectors</p>
+          <p class="map-kpi-helper mt-0.5 text-xs text-[#44403C]">Out of 42 H3 hex sectors</p>
         </div>
 
-        <div class="panel p-3.5">
-          <p class="text-[11px] font-semibold uppercase tracking-wide text-[#415457]">Peak Route Risk Score</p>
-          <div class="mt-1 flex items-baseline justify-between">
-            <span id="kpiRouteRisk" class="text-2xl font-extrabold text-[#0A5C5E]">42/100</span>
-            <span id="kpiRouteDist" class="text-[11px] font-semibold text-[#415457]">6 hops</span>
+        <div class="panel map-kpi-card h-full p-4">
+          <p class="map-kpi-title text-[11px] font-semibold uppercase tracking-wide text-[#44403C]">Peak Route Risk Score</p>
+          <div class="map-kpi-metrics mt-1 flex min-h-10 items-center justify-between gap-2">
+            <span id="kpiRouteRisk" class="text-2xl font-extrabold text-[#D96B27]">42/100</span>
+            <span id="kpiRouteDist" class="map-kpi-secondary rounded-lg bg-[#FAF5EC] px-2 py-1 text-[10px] font-semibold text-[#44403C]">6 hops</span>
           </div>
-          <p id="kpiRouteDelta" class="mt-0.5 text-[11px] font-medium text-[#415457]">Optimal corridor active</p>
+          <p id="kpiRouteDelta" class="map-kpi-helper mt-0.5 text-[11px] font-medium text-[#44403C]">Optimal corridor active</p>
         </div>
 
-        <div class="panel p-3.5">
-          <p class="text-[11px] font-semibold uppercase tracking-wide text-[#415457]">Signal Filter Health</p>
-          <div class="mt-1 flex items-baseline justify-between">
+        <div class="panel map-kpi-card h-full p-4">
+          <p class="map-kpi-title text-[11px] font-semibold uppercase tracking-wide text-[#44403C]">Signal Filter Health</p>
+          <div class="map-kpi-metrics mt-1 flex min-h-10 items-center justify-between gap-2">
             <span id="kpiFilterState" class="text-2xl font-extrabold text-[#0B1E21]">42/42</span>
-            <span id="kpiInterpBadge" class="rounded-full bg-[#E8F4F3] px-2 py-0.5 text-[10px] font-bold text-[#0A5C5E]">LIVE</span>
+            <span id="kpiInterpBadge" class="map-kpi-secondary rounded-full bg-[#FAF5EC] px-2 py-0.5 text-[10px] font-bold text-[#D96B27]">LIVE</span>
           </div>
-          <p id="kpiFilterSub" class="mt-0.5 text-[11px] text-[#415457]">0 wind spikes blocked</p>
+          <p id="kpiFilterSub" class="map-kpi-helper mt-0.5 text-xs text-[#44403C]">0 wind spikes blocked</p>
         </div>
       </div>
 
@@ -191,57 +192,66 @@
 
         <!-- LEFT: INTERACTIVE H3 HEX MAP -->
         <div class="panel flex flex-col overflow-hidden lg:col-span-8">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFDBD2] px-4 py-3">
-            <div>
-              <h2 class="text-sm font-bold text-[#0B1E21]">Interactive Environmental Risk Map</h2>
-              <p class="text-[11px] text-[#415457]">Select a zone to inspect its relative score and sensor evidence.</p>
+          <div class="map-panel-header flex flex-wrap items-center justify-between gap-2 border-b border-[#DDD3C2] px-5 py-4">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <div class="flex items-center gap-2">
+                <h2 class="text-sm font-bold text-[#1F1914] tracking-tight">Interactive Risk Map</h2>
+                <span id="mapStatusChip" class="inline-flex items-center gap-1 rounded-full border border-[#D96B27]/30 bg-[#FAF5EC] px-2 py-0.5 text-[10px] font-bold text-[#D96B27]">
+                  <span class="badge-pulse h-1.5 w-1.5 rounded-full bg-[#EFC851]"></span>
+                  Sector 4 live
+                </span>
+              </div>
+              <p class="text-[10px] text-[#44403C] leading-tight">Select a zone to inspect its relative score and sensor evidence.</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <div class="flex rounded-lg border border-[#DFDBD2] bg-[#FAF7F1] p-0.5 text-[10px] font-bold">
-                <button id="modeInspect" class="btn rounded-md bg-[#0B1E21] px-2 py-1 text-white">Inspect</button>
-                <button id="modeStart" class="btn rounded-md px-2 py-1 text-[#415457] hover:bg-white">Set Start</button>
-                <button id="modeGoal" class="btn rounded-md px-2 py-1 text-[#415457] hover:bg-white">Set Goal</button>
+            <div class="map-header-controls flex min-w-0 flex-wrap items-center justify-end gap-2.5">
+              <div class="map-mode-controls flex max-w-full flex-wrap items-center rounded-xl border border-[#DDD3C2] bg-[#FFFFFF] p-0.5">
+                <button id="modeInspect" class="btn rounded-lg bg-[#1F1914] px-3 py-1.5 text-xs font-bold text-white" aria-label="Inspect mode">Inspect</button>
+                <button id="modeStart" class="btn rounded-lg px-3 py-1.5 text-xs font-semibold text-[#44403C] hover:bg-[#FAF5EC]" aria-label="Set start">Set Start</button>
+                <button id="modeGoal" class="btn rounded-lg px-3 py-1.5 text-xs font-semibold text-[#44403C] hover:bg-[#FAF5EC]" aria-label="Set goal">Set Goal</button>
               </div>
               <label class="sr-only" for="mapLayer">Map layer</label>
-              <select id="mapLayer" class="rounded-lg border border-[#DFDBD2] bg-white px-2 py-1.5 text-[10px] font-semibold text-[#415457]">
+              <select id="mapLayer" class="map-layer-select rounded-xl border border-[#DDD3C2] bg-[#FFFFFF] px-3 py-1.5 text-[10px] font-semibold text-[#1F1914] cursor-pointer">
                 <option value="risk">Layer: Threat risk</option>
                 <option value="activity">Layer: Sandworm index</option>
                 <option value="tremor">Layer: Tremor signal</option>
                 <option value="coverage">Layer: Sensor coverage</option>
               </select>
-              <div class="hidden items-center gap-2 text-[10px] font-medium text-[#415457] sm:flex">
-              <span id="legendLow" class="flex items-center gap-1"><span class="h-2.5 w-2.5 rounded-sm bg-[#CBE5E2]"></span><span>Low</span></span>
-              <span id="legendMid" class="flex items-center gap-1"><span class="h-2.5 w-2.5 rounded-sm bg-[#F4D08B]"></span><span>Watch</span></span>
-              <span id="legendHigh" class="flex items-center gap-1"><span class="h-2.5 w-2.5 rounded-sm bg-[#DF6C3D]"></span><span>High</span></span>
-              <span class="flex items-center gap-1"><span class="inline-block h-0.5 w-4 bg-[#0A5C5E]"></span>A* Risk-Weighted Route</span>
-              <span class="flex items-center gap-1"><span class="inline-block h-0.5 w-4 border-t-2 border-dashed border-[#C84B11]"></span>Direct</span>
-              <span class="flex items-center gap-1"><span class="inline-block h-0.5 w-4 border-t-2 border-dashed border-[#554C59]"></span>Estimated zone</span>
-              </div>
             </div>
           </div>
 
-          <div class="relative h-[340px] w-full overflow-hidden bg-[#F5EFE4] sm:h-[385px]">
-            <img src="assets/terrain-map-overlay.jpg" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30 mix-blend-multiply" />
+          <div class="risk-map-viewport relative h-[420px] w-full overflow-hidden rounded-xl border border-[#DDD3C2] sm:h-[480px]">
+            <img src="assets/terrain-map-overlay.jpg" alt="" aria-hidden="true" class="risk-map-terrain pointer-events-none absolute inset-0 h-full w-full object-cover" />
             <canvas id="hexMap" aria-label="Interactive Sector 4 risk heatmap"></canvas>
             <!-- Subtle overlay pill -->
-            <div id="mapOverlayBanner" class="pointer-events-none absolute left-3 top-3 hidden rounded-xl border border-[#C84B11] bg-[#C84B11] px-3 py-1.5 text-xs font-bold text-white shadow-lg">
+            <div id="mapOverlayBanner" class="pointer-events-none absolute left-4 top-4 hidden rounded-xl border border-[#C84B11] bg-[#C84B11] px-3 py-1.5 text-xs font-bold text-white shadow-lg">
               ⚠ High-risk zone detected. Review the recommended route.
+            </div>
+          </div>
+
+          <!-- MAP LEGEND (always visible, compact) -->
+          <div class="border-t border-[#DDD3C2] bg-[#FFFFFF] px-5 py-3">
+            <div class="flex flex-wrap items-center gap-3 text-[10px] font-medium">
+              <span id="legendHigh" class="flex items-center gap-1"><span class="h-2.5 w-2.5 rounded-full bg-[#F04452]"></span><span class="text-[#1F1914]">High risk</span></span>
+              <span id="legendMid" class="flex items-center gap-1"><span class="h-2.5 w-2.5 rounded-full bg-[#FFD600]"></span><span class="text-[#44403C]">Watch</span></span>
+              <span id="legendLow" class="flex items-center gap-1"><span class="h-2.5 w-2.5 rounded-full bg-[#35B96F]"></span><span class="text-[#44403C]">Low risk</span></span>
+              <span class="flex items-center gap-1"><span class="h-0.5 w-3.5 rounded bg-[#EFC851]"></span><span class="text-[#D96B27]">A* route</span></span>
+              <span class="flex items-center gap-1"><span class="h-0.5 w-3.5 border-t-2 border-dashed border-[#C84B11]"></span><span class="text-[#44403C]">Direct corridor</span></span>
             </div>
           </div>
 
           <!-- FORECAST TIMELINE SCRUBBER -->
           <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#DFDBD2] bg-white px-4 py-2.5">
             <div class="flex items-center gap-2">
-              <button id="btnPlayForecast" class="btn rounded-lg bg-[#0A5C5E] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#08484a]">
+              <button id="btnPlayForecast" class="btn rounded-lg bg-[#D96B27] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#B85A22] hover:text-white">
                 ▶ Play Forecast
               </button>
-              <span class="text-[11px] font-bold text-[#0B1E21]">Threat Drift:</span>
-              <span id="valForecast" class="rounded bg-[#E8F4F3] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#0A5C5E]">NOW (+0 min)</span>
+              <span class="text-xs font-bold text-[#111827]">Threat Drift:</span>
+              <span id="valForecast" class="rounded bg-[#FAF5EC] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#D96B27]">NOW (+0 min)</span>
             </div>
             <div class="flex min-w-[180px] flex-1 items-center gap-2">
-              <span class="text-[10px] font-semibold text-[#415457]">Now</span>
+              <span class="text-xs font-semibold text-[#374151]">Now</span>
               <input id="sliderForecast" type="range" min="0" max="90" step="15" value="0" class="w-full" />
-              <span class="text-[10px] font-semibold text-[#415457]">+90m</span>
+              <span class="text-xs font-semibold text-[#374151]">+90m</span>
             </div>
             <div id="routeComparePill" class="rounded-lg border border-[#DFDBD2] bg-[#FAF7F1] px-2.5 py-1 text-[10px] font-semibold text-[#0B1E21]">
               Direct: <span class="font-bold text-[#C84B11]">42/100</span> vs Safe: <span class="font-bold text-[#0A5C5E]">42/100</span>
@@ -253,10 +263,10 @@
             <div>
               <div class="flex items-center justify-between text-xs font-semibold">
                 <span class="text-[#0B1E21]">Convoy Safety Priority</span>
-                <span id="valLambda" class="rounded bg-[#E8F4F3] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#0A5C5E]">Balanced (5.0)</span>
+                <span id="valLambda" class="rounded bg-[#FAF5EC] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#D96B27]">Balanced (5.0)</span>
               </div>
               <input id="sliderLambda" type="range" min="0" max="10" step="0.5" value="5" class="mt-1.5 w-full" />
-              <p class="mt-0.5 text-[10px] text-[#415457]">Higher = bigger detour to avoid danger <span class="font-mono opacity-80">(cost = dist + λ·risk)</span></p>
+              <p class="mt-1 text-xs text-[#374151]">Higher = bigger detour to avoid danger <span class="font-mono text-[#4B5563]">(cost = dist + λ·risk)</span></p>
             </div>
             <div>
               <div class="flex items-center justify-between text-xs font-semibold">
@@ -264,77 +274,77 @@
                 <span id="valThresh" class="rounded bg-[#FDF0EA] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#C84B11]">70</span>
               </div>
               <input id="sliderThresh" type="range" min="50" max="90" step="5" value="70" class="mt-1.5 w-full" />
-              <div class="mt-2 flex items-center justify-between text-[10px] font-semibold text-[#415457]">
-                <span>Activity Score Threshold</span>
+              <div class="mt-2 flex items-center justify-between text-xs font-semibold text-[#44403C]">
+                <span class="text-[#111827]">Activity Score Threshold</span>
                 <span id="valSandworm">60</span>
               </div>
               <input id="sliderSandworm" type="range" min="20" max="100" step="5" value="60" aria-label="Activity score threshold" class="mt-1.5 w-full" />
-              <p class="mt-0.5 text-[10px] text-[#415457]">Controls the activity-score watchlist; the risk-score threshold controls route warnings.</p>
+              <p class="mt-1 text-xs text-[#374151]">Controls the activity-score watchlist; the risk-score threshold controls route warnings.</p>
             </div>
           </div>
         </div>
 
         <!-- RIGHT: SELECTED CELL INSPECTOR & EXPLAINABLE AI -->
-        <div class="panel flex flex-col justify-between p-4 lg:col-span-4">
+        <div id="selectedCellPanel" class="panel flex flex-col justify-between gap-4 p-5 lg:col-span-4">
           <div>
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <p class="text-[10px] font-bold uppercase tracking-wider text-[#415457]">Selected Hex Cell</p>
-                <h3 id="inspCellId" class="font-mono text-base font-extrabold text-[#0B1E21]">H3_8842a9f</h3>
-                <p id="inspCoords" class="text-[11px] text-[#415457]">Grid (col 3, row 2) · Sensor: Live</p>
+            <div class="selected-cell-heading flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-[#44403C]">Selected Hex Cell</p>
+                <h3 id="inspCellId" class="mt-1 font-mono text-lg font-extrabold text-[#0B1E21]">H3_8842a9f</h3>
+                <p id="inspCoords" class="mt-1 text-xs text-[#44403C]">Grid (col 3, row 2) · Sensor: Live</p>
               </div>
-              <span id="inspBadge" class="rounded-full bg-[#E8F4F3] px-2.5 py-1 text-[11px] font-extrabold text-[#0A5C5E]">
+              <span id="inspBadge" class="rounded-full bg-[#FAF5EC] px-2.5 py-1 text-[11px] font-extrabold text-[#D96B27]">
                 WATCH
               </span>
             </div>
 
             <!-- LIVE TERRAIN SURFACE FEED -->
-            <div class="relative mt-3 overflow-hidden rounded-xl border border-[#DFDBD2]">
+            <div class="relative mt-3 overflow-hidden rounded-xl border border-[#DDD3C2]">
               <img src="assets/terrain-surface.jpg" alt="Top-down desert sand ripple surface texture" class="h-24 w-full object-cover" />
-              <div id="inspTerrainTint" class="absolute inset-0 bg-[#0A5C5E]/15 transition-colors duration-300"></div>
-              <div class="absolute bottom-1.5 left-2 rounded-md bg-[#0B1E21]/80 px-2 py-0.5 font-mono text-[10px] font-bold text-[#F2C97D]">
+              <div id="inspTerrainTint" class="absolute inset-0 bg-[#D96B27]/15 transition-colors duration-300"></div>
+              <div class="absolute bottom-1.5 left-2 rounded-md bg-[#0B1E21]/80 px-2 py-0.5 font-mono text-[10px] font-bold text-white">
                 SURFACE FEED · <span id="inspTerrainLabel">CALM RIPPLES</span>
               </div>
               <div class="absolute right-2 top-1.5 flex items-center gap-1 rounded-md bg-[#0B1E21]/75 px-1.5 py-0.5 text-[9px] font-bold text-white">
-                <span class="badge-pulse h-1.5 w-1.5 rounded-full bg-[#6CDFD6]"></span> TERRAIN
+                <span class="badge-pulse h-1.5 w-1.5 rounded-full bg-[#EFC851]"></span> TERRAIN
               </div>
             </div>
 
             <!-- RISK SCORE GAUGE -->
-            <div class="mt-4 rounded-xl border border-[#DFDBD2] bg-[#FAF7F1] p-3">
+            <div class="mt-4 rounded-xl border border-[#DDD3C2] bg-[#FAF7F1] p-3">
               <div class="flex items-baseline justify-between">
-                <span class="text-xs font-semibold text-[#415457]">Relative Risk Score</span>
+                <span class="text-xs font-semibold text-[#44403C]">Relative Risk Score</span>
                 <span id="inspScore" class="text-3xl font-extrabold text-[#0B1E21]">51/100</span>
               </div>
               <div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#E5DFD3]">
-                <div id="inspScoreBar" class="h-full rounded-full bg-[#0A5C5E] transition-all duration-300" style="width:51%"></div>
+                <div id="inspScoreBar" class="h-full rounded-full bg-[#D96B27] transition-all duration-300" style="width:51%"></div>
               </div>
               <div class="mt-2 flex items-center justify-between rounded-lg bg-white px-2.5 py-2">
-                <span class="text-[10px] font-semibold uppercase text-[#415457]">Sandworm activity score</span>
+                <span class="text-xs font-semibold uppercase text-[#44403C]">Sandworm activity score</span>
                 <span id="inspActivity" class="font-mono text-xs font-extrabold text-[#0B1E21]">47/100</span>
               </div>
-              <p id="inspConfidence" class="mt-1 text-[10px] text-[#415457]">Evidence quality: 90/100 · live sensor evidence</p>
-              <p id="inspAction" class="mt-2 text-xs font-semibold text-[#0A5C5E]">
+              <p id="inspConfidence" class="mt-1 text-xs text-[#44403C]">Evidence quality: 90/100 · live sensor evidence</p>
+              <p id="inspAction" class="mt-2 text-xs font-semibold text-[#D96B27]">
                 Recommended: Standard corridor speed
               </p>
             </div>
 
             <!-- SENSOR METRICS -->
             <div class="mt-3 grid grid-cols-2 gap-2 text-xs">
-              <div class="rounded-xl border border-[#DFDBD2] p-2.5">
-                <span class="text-[10px] font-semibold uppercase text-[#415457]">Deep Tremor</span>
+              <div class="rounded-xl border border-[#DDD3C2] p-2.5">
+                <span class="text-xs font-semibold uppercase text-[#44403C]">Deep Tremor</span>
                 <p id="inspTremor" class="mt-0.5 font-mono text-sm font-bold text-[#0B1E21]">+1.5σ</p>
               </div>
-              <div class="rounded-xl border border-[#DFDBD2] p-2.5">
-                <span class="text-[10px] font-semibold uppercase text-[#415457]">Surface Wind</span>
+              <div class="rounded-xl border border-[#DDD3C2] p-2.5">
+                <span class="text-xs font-semibold uppercase text-[#44403C]">Surface Wind</span>
                 <p id="inspWind" class="mt-0.5 font-mono text-sm font-bold text-[#0B1E21]">24 km/h</p>
               </div>
-              <div class="rounded-xl border border-[#DFDBD2] p-2.5">
-                <span class="text-[10px] font-semibold uppercase text-[#415457]">Ground Temp</span>
+              <div class="rounded-xl border border-[#DDD3C2] p-2.5">
+                <span class="text-xs font-semibold uppercase text-[#44403C]">Ground Temp</span>
                 <p id="inspTemp" class="mt-0.5 font-mono text-sm font-bold text-[#0B1E21]">41°C</p>
               </div>
-              <div class="rounded-xl border border-[#DFDBD2] p-2.5">
-                <span class="text-[10px] font-semibold uppercase text-[#415457]">Hist. Density</span>
+              <div class="rounded-xl border border-[#DDD3C2] p-2.5">
+                <span class="text-xs font-semibold uppercase text-[#44403C]">Hist. Density</span>
                 <p id="inspHist" class="mt-0.5 font-mono text-sm font-bold text-[#0B1E21]">0.52</p>
               </div>
             </div>
@@ -342,7 +352,7 @@
             <!-- DEMO SCORE CONTRIBUTIONS -->
             <div class="mt-4">
               <div class="mb-2 flex items-center justify-between">
-                <h4 class="text-[11px] font-bold uppercase tracking-wider text-[#0B1E21]">Risk score components <span class="font-normal normal-case text-[#415457]">(demo contribution points)</span></h4>
+                <h4 class="text-[11px] font-bold uppercase tracking-wider text-[#0B1E21]">Risk score components <span class="font-normal normal-case text-[#44403C]">(demo contribution points)</span></h4>
                 <span id="inspSignalTag" class="rounded bg-[#E8F4F3] px-1.5 py-0.5 text-[10px] font-bold text-[#0A5C5E]">Verified</span>
               </div>
               <div id="shapBars" class="space-y-2 text-[11px]"></div>
@@ -359,7 +369,7 @@
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 id="threatQueueTitle" class="text-sm font-bold text-[#0B1E21]">Activity Score Watchlist</h3>
-            <p class="text-[11px] text-[#415457]">Highest heuristic scores first. Select a zone to inspect its sensor evidence.</p>
+            <p class="text-xs text-[#44403C]">Highest heuristic scores first. Select a zone to inspect its sensor evidence.</p>
           </div>
           <span id="watchlistSummary" class="rounded-full bg-[#FDF6E6] px-2.5 py-1 text-[10px] font-bold text-[#7A5110]">Calculating…</span>
         </div>
@@ -372,13 +382,13 @@
           <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-bold text-[#0B1E21]">Demo Signal Filter: Raw vs. Deep-Band Tremor</h3>
-              <p class="text-[11px] text-[#415457]">Rejects high-frequency wind spikes while preserving sub-surface worm signatures.</p>
+              <p class="text-xs text-[#44403C]">Rejects high-frequency wind spikes while preserving sub-surface worm signatures.</p>
             </div>
             <span id="filterVerdict" class="rounded-full bg-[#E8F4F3] px-2.5 py-0.5 text-[10px] font-bold text-[#0A5C5E]">
               CLEAN SIGNAL
             </span>
           </div>
-          <div class="relative h-56 w-full">
+          <div class="relative h-[680px] w-full max-w-[900px] mx-auto">
             <canvas id="signalChart"></canvas>
           </div>
         </div>
@@ -387,21 +397,21 @@
           <div class="mb-2 flex items-center justify-between">
             <div>
               <h3 class="text-sm font-bold text-[#0B1E21]">Demo Events & Alert Log</h3>
-              <p class="text-[11px] text-[#415457]">Event-driven updates on active anomaly cells.</p>
+              <p class="text-xs text-[#44403C]">Event-driven updates on active anomaly cells.</p>
             </div>
-            <div class="flex gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
               <button id="btnExportGrid" class="btn rounded-lg border border-[#0A5C5E]/30 bg-[#E8F4F3] px-2.5 py-1 text-[11px] font-semibold text-[#0A5C5E] hover:bg-white">
                 Export Risk Grid
               </button>
               <button id="btnExportCsv" class="btn rounded-lg border border-[#DFDBD2] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0B1E21] hover:bg-[#FAF7F1]">
                 Export Alerts
               </button>
-              <button id="btnClearLog" class="btn rounded-lg border border-[#DFDBD2] bg-white px-2 py-1 text-[11px] font-semibold text-[#415457] hover:bg-[#FAF7F1]">
+              <button id="btnClearLog" class="btn rounded-lg border border-[#DFDBD2] bg-white px-2 py-1 text-[11px] font-semibold text-[#44403C] hover:bg-[#FAF7F1]">
                 Clear
               </button>
             </div>
           </div>
-          <div id="alertFeed" class="max-h-56 flex-1 space-y-2 overflow-y-auto pr-1 text-xs"></div>
+          <div id="alertFeed" class="flex-1 min-h-0 max-h-56 overflow-y-auto pr-2 text-xs"></div>
         </div>
       </div>
     </div>
@@ -415,10 +425,10 @@
               Technical Transparency
             </span>
             <h2 class="mt-2 text-lg font-extrabold text-[#0B1E21]">How DUNEWATCH Scores Risk &amp; Routes Convoys</h2>
-            <p class="mt-1 text-xs leading-relaxed text-[#415457]">
+            <p class="mt-1 text-xs leading-relaxed text-[#44403C]">
               All Sector 4 telemetry in this interactive preview uses <strong>simulated data</strong>, allowing users to explore the pipeline without live field hardware.
             </p>
-            <p class="mt-2 text-xs leading-relaxed text-[#415457]">
+            <p class="mt-2 text-xs leading-relaxed text-[#44403C]">
               This build uses deterministic, hand-weighted scoring rules rather than a trained scoring engine. Risk and activity scores range from 0–100; they are demonstration heuristics, not calibrated probabilities or operational warnings. Field use requires calibrated local data, independent validation, and human review.
             </p>
             <div class="mt-3 inline-block rounded-xl border border-[#DFDBD2] bg-[#FAF7F1] px-3 py-2 font-mono text-[11px] text-[#0B1E21]">
@@ -441,19 +451,19 @@
         <div class="process-flow mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
           <div class="rounded-xl border border-[#DFDBD2] bg-[#FAF7F1] p-4">
             <h3 class="text-xs font-extrabold uppercase tracking-wide text-[#0A5C5E]">1. Dual-Stage Noise Filter</h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-[#415457]">
+            <p class="mt-1.5 text-xs leading-relaxed text-[#44403C]">
               Cross-checks surface wind speed against deep sub-surface tremor frequency. High-frequency surface gusts spike the raw reading without passing into the scoring engine—preventing costly convoy false alarms.
             </p>
           </div>
           <div class="rounded-xl border border-[#DFDBD2] bg-[#FAF7F1] p-4">
             <h3 class="text-xs font-extrabold uppercase tracking-wide text-[#C84B11]">2. Spatial H3 Interpolation</h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-[#415457]">
+            <p class="mt-1.5 text-xs leading-relaxed text-[#44403C]">
               When dust storms drop a field node, DUNEWATCH fills the missing cell using distance-weighted telemetry from live adjacent hex neighbors instead of leaving blind spots on the heatmap.
             </p>
           </div>
           <div class="rounded-xl border border-[#DFDBD2] bg-[#FAF7F1] p-4">
             <h3 class="text-xs font-extrabold uppercase tracking-wide text-[#C68B2C]">3. Risk-Weighted A* Routing</h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-[#415457]">
+            <p class="mt-1.5 text-xs leading-relaxed text-[#44403C]">
               Recomputes the optimal path from <strong>Base Camp (Alpha)</strong> to <strong>Extraction Ridge B (Omega)</strong> in milliseconds whenever any cell crosses the alert threshold or when λ changes.
             </p>
           </div>
@@ -461,16 +471,20 @@
       </div>
 
       <section class="panel p-5" aria-labelledby="activityWeightsTitle">
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:items-center">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:items-center">
           <div>
-            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0A5C5E]">Transparent demo formula</p>
-            <h3 id="activityWeightsTitle" class="mt-1 text-sm font-extrabold text-[#0B1E21]">What contributes to the activity index?</h3>
-            <p class="mt-1 text-[11px] leading-relaxed text-[#415457]">These fixed weights describe the current heuristic; they are not learned model importance or calibrated probabilities.</p>
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#D96B27]">Transparent demo formula</p>
+            <h3 id="activityWeightsTitle" class="mt-1 text-sm font-extrabold text-[#1F1914]">What contributes to the activity index?</h3>
+            <p class="mt-1 text-[11px] leading-relaxed text-[#44403C]">These fixed weights describe the current heuristic; they are not learned model importance or calibrated probabilities.</p>
+          </div>
+          <div class="relative h-64 w-full rounded-2xl border border-[#DDD3C2] bg-[#FAF7F1] overflow-hidden">
+            <img src="assets/dune-hero.jpg" alt="Desert dunes beneath the eclipse" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#FAF7F1]/90 via-[#FAF7F1]/40 to-transparent"></div>
           </div>
           <div class="space-y-3" role="img" aria-label="Activity index weights: risk score 58 percent, normalized tremor 27 percent, historical density 15 percent">
             <div>
               <div class="mb-1 flex justify-between text-[11px] font-semibold"><span>Risk score</span><span>58%</span></div>
-              <div class="h-3 overflow-hidden rounded-full bg-[#E8F4F3]"><div class="h-full rounded-full bg-[#166534]" style="width:58%"></div></div>
+              <div class="h-3 overflow-hidden rounded-full bg-[#E8F4F3]"><div class="h-full rounded-full bg-[#D96B27]" style="width:58%"></div></div>
             </div>
             <div>
               <div class="mb-1 flex justify-between text-[11px] font-semibold"><span>Normalized tremor</span><span>27%</span></div>
@@ -478,7 +492,7 @@
             </div>
             <div>
               <div class="mb-1 flex justify-between text-[11px] font-semibold"><span>Historical density</span><span>15%</span></div>
-              <div class="h-3 overflow-hidden rounded-full bg-[#E8F4F3]"><div class="h-full rounded-full bg-[#FF6FAE]" style="width:15%"></div></div>
+              <div class="h-3 overflow-hidden rounded-full bg-[#E8F4F3]"><div class="h-full rounded-full bg-[#6F8773]" style="width:15%"></div></div>
             </div>
           </div>
         </div>
@@ -486,32 +500,40 @@
 
       <!-- ARCHITECTURE SUMMARY -->
       <div class="panel p-5">
-        <h3 class="text-sm font-extrabold text-[#0B1E21]">Illustrative Production Architecture</h3>
-        <div class="stack-flow mt-3 grid grid-cols-2 gap-3 text-xs sm:grid-cols-5">
-          <div class="rounded-xl border border-[#DFDBD2] bg-white p-3">
-            <span class="text-[10px] font-bold uppercase text-[#0A5C5E]">Frontend</span>
-            <p class="mt-1 font-bold text-[#0B1E21]">Next.js + Leaflet</p>
-            <p class="text-[10px] text-[#415457]">Browser MVP: HTML5 Canvas</p>
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 md:items-center">
+          <div class="relative h-64 rounded-2xl border border-[#DDD3C2] bg-[#FAF7F1] overflow-hidden">
+            <img src="assets/sensor-station.jpg" alt="Environmental sensor station in the desert" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-br from-[#1F1914]/20 to-[#D96B27]/10"></div>
           </div>
-          <div class="rounded-xl border border-[#DFDBD2] bg-white p-3">
-            <span class="text-[10px] font-bold uppercase text-[#C84B11]">Backend</span>
-            <p class="mt-1 font-bold text-[#0B1E21]">FastAPI (Python)</p>
-            <p class="text-[10px] text-[#415457]">REST/MQTT stream ingest</p>
-          </div>
-          <div class="rounded-xl border border-[#DFDBD2] bg-white p-3">
-            <span class="text-[10px] font-bold uppercase text-[#0A5C5E]">Geo / DB</span>
-            <p class="mt-1 font-bold text-[#0B1E21]">PostGIS + Timescale</p>
-            <p class="text-[10px] text-[#415457]">Time-series & breach polygons</p>
-          </div>
-          <div class="rounded-xl border border-[#DFDBD2] bg-white p-3">
-            <span class="text-[10px] font-bold uppercase text-[#C68B2C]">ML Engine</span>
-            <p class="mt-1 font-bold text-[#0B1E21]">XGBoost · sklearn</p>
-            <p class="text-[10px] text-[#415457]">Potential classifier + feature attribution</p>
-          </div>
-          <div class="rounded-xl border border-[#DFDBD2] bg-white p-3">
-            <span class="text-[10px] font-bold uppercase text-[#C84B11]">Spatial</span>
-            <p class="mt-1 font-bold text-[#0B1E21]">Uber H3 Grid</p>
-            <p class="text-[10px] text-[#415457]">Hex neighbor interpolation</p>
+          <div>
+            <h3 class="text-sm font-extrabold text-[#1F1914]">Illustrative Production Architecture</h3>
+            <div class="stack-flow mt-3 grid grid-cols-2 gap-3 text-xs sm:grid-cols-5">
+              <div class="rounded-xl border border-[#DDD3C2] bg-white p-3">
+                <span class="text-[10px] font-bold uppercase text-[#D96B27]">Frontend</span>
+                <p class="mt-1 font-bold text-[#1F1914]">Next.js + Leaflet</p>
+                <p class="text-xs text-[#44403C]">Browser MVP: HTML5 Canvas</p>
+              </div>
+              <div class="rounded-xl border border-[#DDD3C2] bg-white p-3">
+                <span class="text-[10px] font-bold uppercase text-[#C84B11]">Backend</span>
+                <p class="mt-1 font-bold text-[#1F1914]">FastAPI (Python)</p>
+                <p class="text-xs text-[#44403C]">REST/MQTT stream ingest</p>
+              </div>
+              <div class="rounded-xl border border-[#DDD3C2] bg-white p-3">
+                <span class="text-[10px] font-bold uppercase text-[#D96B27]">Geo / DB</span>
+                <p class="mt-1 font-bold text-[#1F1914]">PostGIS + Timescale</p>
+                <p class="text-xs text-[#44403C]">Time-series & breach polygons</p>
+              </div>
+              <div class="rounded-xl border border-[#DDD3C2] bg-white p-3">
+                <span class="text-[10px] font-bold uppercase text-[#C68B2C]">ML Engine</span>
+                <p class="mt-1 font-bold text-[#1F1914]">XGBoost · sklearn</p>
+                <p class="text-xs text-[#44403C]">Potential classifier + feature attribution</p>
+              </div>
+              <div class="rounded-xl border border-[#DDD3C2] bg-white p-3">
+                <span class="text-[10px] font-bold uppercase text-[#C84B11]">Spatial</span>
+                <p class="mt-1 font-bold text-[#1F1914]">Uber H3 Grid</p>
+                <p class="text-xs text-[#44403C]">Hex neighbor interpolation</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -519,64 +541,65 @@
 
     <!-- VIEW 3: OPERATIONS -->
     <div id="viewOperations" class="hidden space-y-4" aria-label="Track 2 operations">
-      <section class="panel flex flex-wrap items-center justify-between gap-4 p-5">
-        <div>
-          <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#166534]">Track 2 · Resource operations</p>
-          <h2 class="mt-1 text-xl font-extrabold text-[#252525]">Water, extraction &amp; integrity</h2>
-          <p class="mt-1 max-w-3xl text-xs leading-relaxed text-[#554C59]">Operational planning hooks use the same live hex risk scores as the command map. Demo cisterns, spice deposits, and ledger entries are synthetic.</p>
+      <section id="operationsHero" class="panel relative flex flex-wrap items-center justify-between gap-5 overflow-hidden p-5 sm:p-6">
+        <img src="assets/dune-hero.jpg" alt="" aria-hidden="true" />
+        <div class="operations-hero-copy relative z-10 min-w-0 flex-1">
+          <p class="operations-hero-eyebrow text-[10px] font-bold uppercase tracking-[0.16em]">Track 2 · Resource operations</p>
+          <h2 class="mt-1 text-xl font-extrabold">Water, extraction &amp; integrity</h2>
+          <p class="mt-1 max-w-3xl text-xs leading-relaxed">Operational planning hooks use the same live hex risk scores as the command map. Demo cisterns, spice deposits, and ledger entries are synthetic.</p>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button id="btnExportOperations" class="btn rounded-xl border border-[#166534]/30 bg-white px-4 py-2 text-xs font-bold text-[#166534] hover:bg-[#F3FBF6]">Export operations CSV</button>
-          <button id="btnRecalculateOperations" class="btn rounded-xl bg-[#166534] px-4 py-2 text-xs font-bold text-white hover:bg-[#124C2A]">Recalculate operations</button>
+        <div class="operations-hero-actions relative z-10 flex flex-wrap gap-2">
+          <button id="btnExportOperations" class="btn rounded-xl px-4 py-2 text-xs font-semibold">Export operations CSV</button>
+          <button id="btnRecalculateOperations" class="btn rounded-xl bg-[#C85A17] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#A84810] hover:text-white">Recalculate operations</button>
         </div>
       </section>
 
       <p id="operationsStatus" class="panel px-4 py-3 text-xs text-[#554C59]" role="status" aria-live="polite">Waiting for the current risk grid.</p>
 
-      <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <article class="panel p-4">
-          <p class="text-[10px] font-bold uppercase tracking-wide text-[#554C59]">Cisterns in shortage watch</p>
-          <p id="operationsCisternCount" class="mt-2 text-2xl font-extrabold text-[#252525]">—</p>
-          <p class="text-[10px] text-[#777777]">Estimated time to shortage ≤ 24 h</p>
+      <div id="operationsKpiGrid" class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <article class="panel operations-kpi-card p-4">
+          <p class="operations-kpi-title text-[10px] font-bold uppercase tracking-wide text-[#554C59]">Shortage watch</p>
+          <p id="operationsCisternCount" class="operations-kpi-value text-2xl font-extrabold text-[#252525]">—</p>
+          <p class="operations-kpi-helper text-xs text-[#57534E]">Estimated time to shortage ≤ 24 h</p>
         </article>
-        <article class="panel p-4">
-          <p class="text-[10px] font-bold uppercase tracking-wide text-[#554C59]">Threatened pipelines</p>
-          <p id="operationsPipelineCount" class="mt-2 text-2xl font-extrabold text-[#252525]">—</p>
-          <p class="text-[10px] text-[#777777]">Crosses current alert threshold</p>
+        <article class="panel operations-kpi-card p-4">
+          <p class="operations-kpi-title text-[10px] font-bold uppercase tracking-wide text-[#554C59]">Threatened pipelines</p>
+          <p id="operationsPipelineCount" class="operations-kpi-value text-2xl font-extrabold text-[#252525]">—</p>
+          <p class="operations-kpi-helper text-xs text-[#57534E]">Crosses current alert threshold</p>
         </article>
-        <article class="panel p-4">
-          <p class="text-[10px] font-bold uppercase tracking-wide text-[#554C59]">Harvester plan</p>
-          <p id="operationsHarvestAction" class="mt-2 text-sm font-extrabold text-[#166534]">—</p>
-          <p class="text-[10px] text-[#777777]">Yield − λ × risk − fuel</p>
+        <article class="panel operations-kpi-card p-4">
+          <p class="operations-kpi-title text-[10px] font-bold uppercase tracking-wide text-[#554C59]">Harvester plan</p>
+          <p id="operationsHarvestAction" class="operations-kpi-value text-sm font-extrabold text-[#166534]">—</p>
+          <p class="operations-kpi-helper text-xs text-[#57534E]">Yield − λ × risk − fuel</p>
         </article>
-        <article class="panel p-4">
-          <p class="text-[10px] font-bold uppercase tracking-wide text-[#554C59]">Ledger items to review</p>
-          <p id="operationsFraudCount" class="mt-2 text-2xl font-extrabold text-[#252525]">—</p>
-          <p class="text-[10px] text-[#777777]">Claims or draws in low-risk zones</p>
+        <article class="panel operations-kpi-card p-4">
+          <p class="operations-kpi-title text-[10px] font-bold uppercase tracking-wide text-[#554C59]">Ledger items to review</p>
+          <p id="operationsFraudCount" class="operations-kpi-value text-2xl font-extrabold text-[#252525]">—</p>
+          <p class="operations-kpi-helper text-xs text-[#57534E]">Claims or draws in low-risk zones</p>
         </article>
       </div>
 
       <!-- LIVE IMPACT KPI STRIP -->
       <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <article class="panel p-4 border-[#166534]">
-          <p class="text-[10px] font-bold uppercase tracking-wide text-[#166534]">Harvesters Paused</p>
+        <article class="panel flex flex-col justify-between p-4 border-[#166534]">
+          <p class="min-h-[2rem] text-[11px] font-bold uppercase tracking-wide text-[#166534]">Harvesters Paused</p>
           <p id="opsImpactHarvesters" class="mt-2 text-2xl font-extrabold text-[#166534]">—</p>
-          <p class="text-[10px] text-[#777777]">Extraction sites on hold due to risk</p>
+          <p class="text-xs text-[#4B5563]">Extraction sites on hold due to risk</p>
         </article>
-        <article class="panel p-4 border-[#166534]">
-          <p class="text-[10px] font-bold uppercase tracking-wide text-[#166534]">Pipelines Flagged</p>
+        <article class="panel flex flex-col justify-between p-4 border-[#166534]">
+          <p class="min-h-[2rem] text-[11px] font-bold uppercase tracking-wide text-[#166534]">Pipelines Flagged</p>
           <p id="opsImpactPipelines" class="mt-2 text-2xl font-extrabold text-[#166534]">—</p>
-          <p class="text-[10px] text-[#777777]">Crossings above alert threshold</p>
+          <p class="text-xs text-[#4B5563]">Crossings above alert threshold</p>
         </article>
-        <article class="panel p-4 border-[#166534]">
-          <p class="text-[10px] font-bold uppercase tracking-wide text-[#166534]">Lowest Water Buffer (h)</p>
+        <article class="panel flex flex-col justify-between p-4 border-[#166534]">
+          <p class="min-h-[2rem] text-[11px] font-bold uppercase tracking-wide text-[#166534]">Lowest Water Buffer (h)</p>
           <p id="opsImpactWater" class="mt-2 text-2xl font-extrabold text-[#166534]">—</p>
-          <p class="text-[10px] text-[#777777]">Hours until nearest cistern shortage</p>
+          <p class="text-xs text-[#4B5563]">Hours until nearest cistern shortage</p>
         </article>
-        <article class="panel p-4 border-[#166534]">
-          <p class="text-[10px] font-bold uppercase tracking-wide text-[#166534]">Risk Avoided (pts)</p>
+        <article class="panel flex flex-col justify-between p-4 border-[#166534]">
+          <p class="min-h-[2rem] text-[11px] font-bold uppercase tracking-wide text-[#166534]">Risk Avoided (pts)</p>
           <p id="opsImpactRisk" class="mt-2 text-2xl font-extrabold text-[#166534]">—</p>
-          <p class="text-[10px] text-[#777777]">Direct vs risk-weighted route peak</p>
+          <p class="text-xs text-[#4B5563]">Direct vs risk-weighted route peak</p>
         </article>
       </div>
 
@@ -610,7 +633,7 @@
             <p id="operationsHarvestStatus" class="mt-1 text-sm font-extrabold text-[#252525]">—</p>
             <p id="operationsHarvestRoute" class="mt-1 break-words text-[10px] leading-relaxed text-[#554C59]">—</p>
           </div>
-          <div class="rounded-xl border border-[#DFDBD2]">
+          <div class="overflow-x-auto rounded-xl border border-[#DFDBD2]">
             <table class="w-full text-[9px] text-left">
               <caption class="sr-only">Spice site density, yield, risk-adjusted priority, and harvester status</caption>
               <thead class="bg-[#FAF7F1] text-[9px] font-bold uppercase text-[#554C59]">
@@ -630,7 +653,7 @@
           </div>
           <p id="operationsLedgerSummary" class="text-[10px] font-semibold text-[#554C59]" role="status"></p>
         </div>
-        <div class="rounded-xl border border-[#DFDBD2]">
+        <div class="overflow-x-auto rounded-xl border border-[#DFDBD2]">
           <table class="w-full text-[9px] text-left">
             <caption class="sr-only">Synthetic transactions with associated hex risk scores and review flags</caption>
             <thead class="bg-[#FAF7F1] text-[9px] font-bold uppercase text-[#554C59]">
@@ -642,9 +665,9 @@
 
         <!-- LOG TEST TRANSACTION FORM -->
         <div class="mt-3 rounded-xl border border-[#DFDBD2] bg-[#FAF7F1] p-3">
-          <p class="mb-2 text-xs font-bold uppercase tracking-wide text-[#415457]">Log test transaction</p>
+          <p class="mb-2 text-xs font-bold uppercase tracking-wide text-[#44403C]">Log test transaction</p>
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-4 items-end">
-            <label class="text-[10px] font-semibold text-[#415457]">Type
+            <label class="text-xs font-semibold text-[#44403C]">Type
               <select id="fraudTxType" class="mt-1 w-full rounded-lg border border-[#DFDBD2] bg-white px-2 py-1 text-xs">
                 <option value="spice_loss_claim">Spice loss claim</option>
                 <option value="emergency_water_draw">Emergency water draw</option>
@@ -652,18 +675,18 @@
                 <option value="fuel_advance">Fuel advance</option>
               </select>
             </label>
-            <label class="text-[10px] font-semibold text-[#415457]">Hex
+            <label class="text-xs font-semibold text-[#44403C]">Hex
               <input id="fraudTxHex" type="text" value="3,2" class="mt-1 w-full rounded-lg border border-[#DFDBD2] bg-white px-2 py-1 text-xs font-mono" placeholder="e.g. 3,2" />
             </label>
-            <label class="text-[10px] font-semibold text-[#415457]">Amount
+            <label class="text-xs font-semibold text-[#44403C]">Amount
               <input id="fraudTxAmount" type="number" value="100" min="0" class="mt-1 w-full rounded-lg border border-[#DFDBD2] bg-white px-2 py-1 text-xs" />
             </label>
             <button id="btnLogTestTx" class="mt-1 sm:mt-0 rounded-lg bg-[#0A5C5E] px-3 py-1.5 text-xs font-bold text-white">Log</button>
           </div>
-          <p id="fraudTxResult" class="mt-2 text-[10px] text-[#415457]"></p>
+          <p id="fraudTxResult" class="mt-2 text-xs text-[#44403C]"></p>
         </div>
       </section>
-      <p class="px-1 text-[10px] leading-relaxed text-[#777777]">These are illustrative planning signals, not verified supply forecasts, financial investigations, or field instructions. Validate real telemetry and ledger data before operational use.</p>
+      <p class="px-1 text-[10px] leading-relaxed text-[#57534E]">These are illustrative planning signals, not verified supply forecasts, financial investigations, or field instructions. Validate real telemetry and ledger data before operational use.</p>
     </div>
 
     <!-- VIEW 4: LIVE ANALYTICS -->
@@ -672,7 +695,7 @@
         <div>
           <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0A5C5E]">Sector overview · heuristic scores</p>
           <h2 class="mt-1 text-xl font-extrabold text-[#0B1E21]">Risk analytics</h2>
-          <p class="mt-1 text-xs text-[#415457]">A current summary of the demo grid. Scores are illustrative, not calibrated probabilities.</p>
+          <p class="mt-1 text-xs text-[#44403C]">A current summary of the demo grid. Scores are illustrative, not calibrated probabilities.</p>
         </div>
         <div class="flex flex-wrap items-center justify-start gap-3 md:justify-end">
           <img src="dunewatch-analytics-landscape.svg" alt="Illustration of the Sector 4 terrain grid with sensor points and a highlighted route" class="analytics-art w-full max-w-[300px] rounded-xl border border-[#DFDBD2] object-cover" width="300" height="112" />
@@ -684,33 +707,33 @@
 
       <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <article class="panel p-4">
-          <p class="text-[10px] font-bold uppercase tracking-wide text-[#415457]">Mean risk score</p>
+          <p class="text-[10px] font-bold uppercase tracking-wide text-[#44403C]">Mean risk score</p>
           <p id="analyticsMeanRisk" class="mt-2 text-2xl font-extrabold text-[#0B1E21]">—</p>
-          <p class="text-[10px] text-[#415457]">Across all zones</p>
+          <p class="text-xs text-[#44403C]">Across all zones</p>
         </article>
         <article class="panel p-4">
-          <p class="text-[10px] font-bold uppercase tracking-wide text-[#415457]">High-risk zones</p>
+          <p class="text-[10px] font-bold uppercase tracking-wide text-[#44403C]">High-risk zones</p>
           <p id="analyticsHighZones" class="mt-2 text-2xl font-extrabold text-[#C84B11]">—</p>
-          <p id="analyticsHighThreshold" class="text-[10px] text-[#415457]">Current alert threshold</p>
+          <p id="analyticsHighThreshold" class="text-xs text-[#44403C]">Current alert threshold</p>
         </article>
         <article class="panel p-4">
-          <p class="text-[10px] font-bold uppercase tracking-wide text-[#415457]">Sensor coverage</p>
+          <p class="text-[10px] font-bold uppercase tracking-wide text-[#44403C]">Sensor coverage</p>
           <p id="analyticsCoverage" class="mt-2 text-2xl font-extrabold text-[#0B1E21]">—</p>
-          <p id="analyticsEstimated" class="text-[10px] text-[#415457]">Live sensor zones</p>
+          <p id="analyticsEstimated" class="text-xs text-[#44403C]">Live sensor zones</p>
         </article>
         <article class="panel p-4">
-          <p class="text-[10px] font-bold uppercase tracking-wide text-[#415457]">Safe route peak</p>
+          <p class="text-[10px] font-bold uppercase tracking-wide text-[#44403C]">Safe route peak</p>
           <p id="analyticsRouteRisk" class="mt-2 text-2xl font-extrabold text-[#0B1E21]">—</p>
-          <p id="analyticsRouteHops" class="text-[10px] text-[#415457]">Risk score · route length</p>
+          <p id="analyticsRouteHops" class="text-xs text-[#44403C]">Risk score · route length</p>
         </article>
       </div>
 
       <div class="grid grid-cols-1 gap-4 lg:grid-cols-5">
         <section class="panel p-5 lg:col-span-3" aria-labelledby="riskDistributionTitle">
           <h3 id="riskDistributionTitle" class="text-sm font-extrabold text-[#0B1E21]">Zone score distribution</h3>
-          <p class="mt-1 text-[11px] text-[#415457]">Zones are grouped by their current relative score and alert threshold.</p>
+          <p class="mt-1 text-xs text-[#44403C]">Zones are grouped by their current relative score and alert threshold.</p>
           <div class="mt-4 grid grid-cols-1 items-center gap-4 sm:grid-cols-[minmax(150px,0.8fr)_minmax(0,1.2fr)]">
-            <div class="relative mx-auto h-44 w-full max-w-[220px]">
+            <div class="relative mx-auto h-56 w-full max-w-[220px]">
               <canvas id="analyticsRiskChart" role="img" aria-label="Doughnut chart of zones grouped by current risk score"></canvas>
               <div id="analyticsRiskFallback" class="hidden h-full space-y-3 pt-5"></div>
             </div>
@@ -719,7 +742,7 @@
         </section>
         <section class="panel p-5 lg:col-span-2" aria-labelledby="analyticsMethodTitle">
           <h3 id="analyticsMethodTitle" class="text-sm font-extrabold text-[#0B1E21]">Reading this dashboard</h3>
-          <ul class="mt-3 space-y-2 text-xs leading-relaxed text-[#415457]">
+          <ul class="mt-3 space-y-2 text-xs leading-relaxed text-[#44403C]">
             <li><strong class="text-[#0B1E21]">Risk score</strong> combines the displayed sensor features using a transparent demo heuristic.</li>
             <li><strong class="text-[#0B1E21]">Sensor coverage</strong> separates live rows from zones estimated using neighboring readings.</li>
             <li><strong class="text-[#0B1E21]">Route peak</strong> is the highest zone score along the risk-weighted A* route.</li>
@@ -734,7 +757,7 @@
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h3 id="analyticsTopZonesTitle" class="text-sm font-extrabold text-[#0B1E21]">Highest zone scores</h3>
-            <p class="mt-1 text-[11px] text-[#415457]">Top five zones in the current grid; score axis runs from 0 to 100.</p>
+            <p class="mt-1 text-xs text-[#44403C]">Top five zones in the current grid; score axis runs from 0 to 100.</p>
           </div>
           <span id="analyticsChartThreshold" class="text-[10px] font-semibold text-[#C84B11]">Threshold: —</span>
         </div>
@@ -748,9 +771,9 @@
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h3 id="analyticsHotspotsTitle" class="text-sm font-extrabold text-[#0B1E21]">Highest-scoring zones</h3>
-            <p class="mt-1 text-[11px] text-[#415457]">Select a zone to inspect its sensor evidence on the command map.</p>
+            <p class="mt-1 text-xs text-[#44403C]">Select a zone to inspect its sensor evidence on the command map.</p>
           </div>
-          <span id="analyticsUpdated" class="text-[10px] font-medium text-[#415457]">Updated with current grid</span>
+          <span id="analyticsUpdated" class="text-[10px] font-medium text-[#44403C]">Updated with current grid</span>
         </div>
         <div id="analyticsHotspots" class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5"></div>
       </section>
@@ -758,17 +781,17 @@
       <!-- OPERATIONS ANALYTICS CHARTS -->
       <section class="panel p-5" aria-labelledby="analyticsOpsChartsTitle">
         <h3 id="analyticsOpsChartsTitle" class="text-sm font-extrabold text-[#0B1E21]">Operations outlook</h3>
-        <p class="mt-1 text-[11px] text-[#415457]">Compact views of water depletion, spice yield allocation, and fraud flags by reason.</p>
+        <p class="mt-1 text-xs text-[#44403C]">Compact views of water depletion, spice yield allocation, and fraud flags by reason.</p>
         <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <div class="relative h-48 w-full min-h-[200px]">
+          <div class="relative h-60 w-full min-h-[260px]">
             <canvas id="analyticsWaterChart" role="img" aria-label="Cistern hours-to-depletion by outpost"></canvas>
             <div id="analyticsWaterFallback" class="hidden h-full space-y-3 pt-2"></div>
           </div>
-          <div class="relative h-48 w-full min-h-[200px]">
+          <div class="relative h-60 w-full min-h-[260px]">
             <canvas id="analyticsSpiceChart" role="img" aria-label="Spice yield active versus rerouted sites"></canvas>
             <div id="analyticsSpiceFallback" class="hidden h-full space-y-3 pt-2"></div>
           </div>
-          <div class="relative h-48 w-full min-h-[200px]">
+          <div class="relative h-60 w-full min-h-[260px]">
             <canvas id="analyticsFraudChart" role="img" aria-label="Fraud flags by transaction reason"></canvas>
             <div id="analyticsFraudFallback" class="hidden h-full space-y-3 pt-2"></div>
           </div>
@@ -782,7 +805,7 @@
         <div>
           <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#C84B11]">Recent events · this browser</p>
           <h2 class="mt-1 text-xl font-extrabold text-[#0B1E21]">Alert center</h2>
-          <p class="mt-1 text-xs text-[#415457]">Review scenario events, filter by severity, and acknowledge items. Events are saved locally in this browser profile.</p>
+          <p class="mt-1 text-xs text-[#44403C]">Review scenario events, filter by severity, and acknowledge items. Events are saved locally in this browser profile.</p>
         </div>
         <div class="flex flex-wrap items-center justify-start gap-3 md:justify-end">
           <img src="dunewatch-alert-radar.svg" alt="Illustration of a sensor station and a local demo event radar" class="alert-art w-full max-w-[260px] rounded-xl border border-[#DFDBD2] object-cover" width="260" height="122" />
@@ -795,19 +818,19 @@
 
       <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <article class="panel p-4">
-          <p class="text-[10px] font-bold uppercase tracking-wide text-[#415457]">Events retained</p>
+          <p class="text-[10px] font-bold uppercase tracking-wide text-[#44403C]">Events retained</p>
           <p id="alertTotalCount" class="mt-2 text-2xl font-extrabold text-[#0B1E21]">0</p>
         </article>
         <article class="panel p-4">
-          <p class="text-[10px] font-bold uppercase tracking-wide text-[#415457]">Needs review</p>
+          <p class="text-[10px] font-bold uppercase tracking-wide text-[#44403C]">Needs review</p>
           <p id="alertUnreadCount" class="mt-2 text-2xl font-extrabold text-[#C84B11]">0</p>
         </article>
         <article class="panel p-4">
-          <p class="text-[10px] font-bold uppercase tracking-wide text-[#415457]">Critical</p>
+          <p class="text-[10px] font-bold uppercase tracking-wide text-[#44403C]">Critical</p>
           <p id="alertCriticalCount" class="mt-2 text-2xl font-extrabold text-[#C84B11]">0</p>
         </article>
         <article class="panel p-4">
-          <p class="text-[10px] font-bold uppercase tracking-wide text-[#415457]">Warnings</p>
+          <p class="text-[10px] font-bold uppercase tracking-wide text-[#44403C]">Warnings</p>
           <p id="alertWarningCount" class="mt-2 text-2xl font-extrabold text-[#7A5110]">0</p>
         </article>
       </div>
@@ -815,10 +838,10 @@
       <section class="panel grid grid-cols-1 items-center gap-4 p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" aria-labelledby="alertSeverityTitle">
         <div>
           <h3 id="alertSeverityTitle" class="text-sm font-extrabold text-[#0B1E21]">Events by severity</h3>
-          <p class="mt-1 text-[11px] text-[#415457]">Counts are based on retained scenario events in this browser profile.</p>
+          <p class="mt-1 text-xs text-[#44403C]">Counts are based on retained scenario events in this browser profile.</p>
           <div id="alertSeverityLegend" class="mt-4 grid grid-cols-2 gap-2 text-[11px]"></div>
         </div>
-        <div class="relative mx-auto h-48 w-full max-w-[320px]">
+        <div class="relative mx-auto h-60 w-full max-w-[320px]">
           <canvas id="alertSeverityChart" role="img" aria-label="Doughnut chart of retained alerts grouped by severity"></canvas>
           <div id="alertSeverityFallback" class="hidden h-full space-y-3 pt-6"></div>
         </div>
@@ -828,7 +851,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 id="alertListTitle" class="text-sm font-extrabold text-[#0B1E21]">Event timeline</h3>
-            <p id="alertResultsLabel" class="mt-1 text-[11px] text-[#415457]" aria-live="polite">Showing recent events</p>
+            <p id="alertResultsLabel" class="mt-1 text-xs text-[#44403C]" aria-live="polite">Showing recent events</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <label class="sr-only" for="alertSearch">Search alert messages</label>
@@ -847,9 +870,74 @@
       </section>
     </div>
   </main>
+  <br>
+  <!-- FOOTER -->
+  <footer class="mt-400 border-t border-[#DDD3C2] bg-[#FAF5EC]">
+    <!-- TIER 1: 4-COLUMN GRID (brand + nav columns + newsletter) -->
+    <div class="mx-auto max-w-7xl px-6 py-12">
+      <br>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
+        <!-- COLUMN 1: BRAND -->
+        <div class="lg:col-span-2 min-w-0">
+          <div class="flex items-center gap-2.5 mb-5">
+            <img src="dunewatch-logo.png" alt="" aria-hidden="true" width="34" height="34" class="rounded-lg" />
+            <span class="footer-brand">dunewatch</span>
+          </div>
+          <p class="text-[11px] text-[#44403C] leading-relaxed max-w-[300px]">
+            Environmental threat monitoring · Sector 4 · Synthetic demo data · Not a live warning system
+          </p>
+        </div>
+
+        <!-- COLUMN 2: PRODUCT / COMMAND DECK -->
+        <div class="min-w-0">
+          <h4 class="footer-heading">Command Deck</h4>
+          <ul class="footer-links mt-4 space-y-2.5">
+            <li><a href="#" class="footer-link">Command Map</a></li>
+            <li><a href="#" class="footer-link">Analytics</a></li>
+            <li><a href="#" class="footer-link">Alerts</a></li>
+            <li><a href="#" class="footer-link">Operations</a></li>
+            <li><a href="#" class="footer-link">Model &amp; Method</a></li>
+          </ul>
+        </div>
+
+        <!-- COLUMN 3: COMPANY / SUPPORT -->
+        <div class="min-w-0">
+          <h4 class="footer-heading">Support</h4>
+          <ul class="footer-links mt-4 space-y-2.5">
+            <li><a href="#" class="footer-link">Report an issue</a></li>
+            <li><a href="#" class="footer-link">Documentation</a></li>
+            <li><a href="#" class="footer-link">System status</a></li>
+            <li><a href="#" class="footer-link">Terms of use</a></li>
+            <li><a href="#" class="footer-link">Privacy policy</a></li>
+          </ul>
+        </div>
+
+        <!-- COLUMN 4: NEWSLETTER / SUBSCRIBE -->
+        <div class="min-w-0">
+          <h4 class="footer-heading">Stay updated</h4>
+          <p class="mt-2 text-[11px] text-[#44403C] leading-relaxed max-w-[240px]">
+            Subscribe to scenario alerts and operations reports.
+          </p>
+          <div class="mt-4 flex flex-col sm:flex-row gap-2">
+            <input id="footerEmail" type="email" placeholder="you@example.com" class="flex-1 rounded-lg border border-[#DDD3C2] bg-[#FFFFFF] px-3 py-2 text-[11px] text-[#1F1914] focus:outline-none focus:ring-2 focus:ring-[#D96B27]/40" />
+            <button id="footerSubscribe" class="rounded-lg bg-[#D96B27] px-3 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#B85A22] hover:text-white">Subscribe</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIER 2: UTILITY BAR -->
+    <div class="mx-auto max-w-7xl px-6 py-6 border-t border-[#DDD3C2]/40">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#44403C]">
+        <span>© 2027 DUNEWATCH · Arrakis Pulse</span>
+        <span class="mx-auto">Synthetic demo environment</span>
+        <a href="#mapHero" class="back-to-surface hover:text-[#D96B27]">Back to the surface ↑</a>
+      </div>
+    </div>
+  </footer>
 
   <!-- TOAST CONTAINER -->
-  <div id="toastWrap" class="pointer-events-none fixed bottom-4 right-4 z-50 flex flex-col gap-2"></div>
+  <div id="toastWrap" class="pointer-events-none fixed right-4 top-4 z-[100] flex max-w-sm flex-col gap-2"></div>
 
   <script type="module" src="dunewatch.app.js"></script>
 </body>

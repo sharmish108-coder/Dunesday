@@ -7,12 +7,12 @@ export function createMapRenderer({ document, window, getState, effectiveRisk, a
 
   function getRiskColors(risk, isInterpolated, threshold) {
     if (risk >= threshold) {
-      return { fill: isInterpolated ? "rgba(255,111,174,0.55)" : "#F04452", stroke: "#C92D3B", text: "#FFFFFF" };
+      return { fill: isInterpolated ? "rgba(240,68,82,0.68)" : "#F04452", stroke: "#C92D3B", text: "#FFFFFF" };
     }
     if (risk >= threshold - 22) {
-      return { fill: isInterpolated ? "rgba(255,214,0,0.45)" : "rgba(255,214,0,0.82)", stroke: "#A88600", text: "#252525" };
+      return { fill: isInterpolated ? "rgba(255,214,0,0.58)" : "rgba(255,214,0,0.84)", stroke: "#8A6A00", text: "#202923" };
     }
-    return { fill: isInterpolated ? "rgba(22,101,52,0.3)" : "rgba(22,101,52,0.56)", stroke: "#166534", text: "#252525" };
+    return { fill: isInterpolated ? "rgba(53,185,111,0.48)" : "rgba(53,185,111,0.78)", stroke: "#167A4A", text: "#10291B" };
   }
 
   function getMapMetric(cell, state) {
@@ -25,8 +25,8 @@ export function createMapRenderer({ document, window, getState, effectiveRisk, a
   function getMapColors(value, cell, threshold, state) {
     if (state.mapLayer === "coverage") {
       return cell.status === "LIVE"
-        ? { fill: "rgba(22,101,52,0.56)", stroke: "#166534", text: "#252525" }
-        : { fill: "rgba(56,169,232,0.32)", stroke: "#38A9E8", text: "#252525" };
+        ? { fill: "rgba(53,185,111,0.72)", stroke: "#167A4A", text: "#10291B" }
+        : { fill: "rgba(56,169,232,0.58)", stroke: "#1681B8", text: "#103B52" };
     }
     return getRiskColors(value, cell.status === "INTERPOLATED", threshold);
   }
@@ -137,7 +137,7 @@ export function createMapRenderer({ document, window, getState, effectiveRisk, a
     context.clearRect(0, 0, rect.width, rect.height);
 
     context.save();
-    context.strokeStyle = "rgba(230, 185, 63, 0.2)";
+    context.strokeStyle = "rgba(239,200,81,0.18)";
     context.lineWidth = 1.5;
     for (let index = 0; index < 6; index++) {
       context.beginPath();
@@ -168,11 +168,11 @@ export function createMapRenderer({ document, window, getState, effectiveRisk, a
       if (cell.status === "INTERPOLATED") {
         context.setLineDash([4, 3]);
         context.lineWidth = 1.8;
-        context.strokeStyle = "#554C59";
+        context.strokeStyle = "#6F8773";
       } else if (meta.key === state.selectedKey) {
         context.setLineDash([]);
         context.lineWidth = 3.2;
-        context.strokeStyle = "#252525";
+        context.strokeStyle = "#FFFFFF";
       } else {
         context.setLineDash([]);
         context.lineWidth = 1.1;
@@ -185,7 +185,7 @@ export function createMapRenderer({ document, window, getState, effectiveRisk, a
         const pulse = 0.5 + 0.5 * Math.sin(state.pulsePhase * 4);
         context.save();
         drawHex(context, meta.x, meta.y, meta.r + 1 + pulse * 5);
-        context.strokeStyle = `rgba(231, 107, 107, ${0.45 - pulse * 0.3})`;
+        context.strokeStyle = `rgba(200,75,17,${0.45 - pulse * 0.3})`;
         context.lineWidth = 2.5;
         context.stroke();
         context.restore();
@@ -200,7 +200,7 @@ export function createMapRenderer({ document, window, getState, effectiveRisk, a
         if (index === 0) context.moveTo(point.x, point.y);
         else context.lineTo(point.x, point.y);
       });
-      context.strokeStyle = "rgba(231, 107, 107, 0.72)";
+      context.strokeStyle = "rgba(200,75,17,0.72)";
       context.lineWidth = 2.5;
       context.setLineDash([6, 6]);
       context.stroke();
@@ -215,7 +215,7 @@ export function createMapRenderer({ document, window, getState, effectiveRisk, a
         if (index === 0) context.moveTo(point.x, point.y);
         else context.lineTo(point.x, point.y);
       });
-      context.strokeStyle = "#166534";
+      context.strokeStyle = "#D96B27";
       context.lineWidth = 4.5;
       context.lineCap = "round";
       context.lineJoin = "round";
@@ -232,10 +232,10 @@ export function createMapRenderer({ document, window, getState, effectiveRisk, a
         const y = firstPoint.y + (secondPoint.y - firstPoint.y) * segmentProgress;
         context.beginPath();
         context.arc(x, y, 9, 0, Math.PI * 2);
-        context.fillStyle = "#252525";
+        context.fillStyle = "#1F1914";
         context.fill();
         context.lineWidth = 2.5;
-        context.strokeStyle = "#FFD600";
+        context.strokeStyle = "#EFC851";
         context.stroke();
       }
       context.restore();
@@ -250,14 +250,14 @@ export function createMapRenderer({ document, window, getState, effectiveRisk, a
       context.save();
       if (onRoute) {
         context.fillStyle = state.mapLayer !== "coverage" && metric >= threshold
-          ? "rgba(231, 107, 107, 0.82)"
-          : "rgba(255, 255, 255, 0.82)";
+          ? "rgba(200,75,17,0.82)"
+          : "rgba(250,245,236,0.9)";
         context.beginPath();
         safeRoundRect(context, meta.x - 20, meta.y - 12, 40, 24, 6);
         context.fill();
       }
       context.fillStyle = onRoute && (state.mapLayer === "coverage" || metric < threshold)
-        ? "#252525"
+        ? "#1F1914"
         : colors.text;
       context.font = `800 ${Math.max(13, Math.round(hexRadius * 0.442))}px "DM Sans", sans-serif`;
       context.textAlign = "center";
@@ -286,8 +286,8 @@ export function createMapRenderer({ document, window, getState, effectiveRisk, a
     const goalPoint = centers[state.goalKey];
     const startLabel = state.startKey === CONFIG.defaults.startKey ? "ALPHA" : "START";
     const goalLabel = state.goalKey === CONFIG.defaults.goalKey ? "RIDGE B" : "GOAL";
-    drawPin(context, startPoint.x, startPoint.y - hexRadius * 0.94, startLabel, "#38A9E8");
-    drawPin(context, goalPoint.x, goalPoint.y - hexRadius * 0.94, goalLabel, "#166534");
+    drawPin(context, startPoint.x, startPoint.y - hexRadius * 0.94, startLabel, "#D96B27");
+    drawPin(context, goalPoint.x, goalPoint.y - hexRadius * 0.94, goalLabel, "#6F8773");
   }
 
   return {

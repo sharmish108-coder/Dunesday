@@ -851,12 +851,22 @@ import { createOperationsDashboard } from "./track2/dashboard.js";
 
     function showToast(msg, tone = "teal") {
       const wrap = document.getElementById("toastWrap");
-      const bg = tone === "orange" ? "bg-[#C84B11]" : tone === "amber" ? "bg-[#B57B1B]" : "bg-[#0B1E21]";
+      const styles = {
+        orange: { bar: "border-l-[#C84B11] bg-[#FDF0EA]", text: "text-[#7A2E0B]", icon: "!", iconBg: "bg-[#C84B11]" },
+        amber:  { bar: "border-l-[#B45309] bg-[#FFFBEB]", text: "text-[#78350F]", icon: "!", iconBg: "bg-[#B45309]" },
+        teal:   { bar: "border-l-[#0A5C5E] bg-[#ECF7F5]", text: "text-[#134E4A]", icon: "i", iconBg: "bg-[#0A5C5E]" },
+      };
+      const style = styles[tone] || styles.teal;
       const el = document.createElement("div");
-      el.className = `toast-enter pointer-events-auto rounded-xl px-4 py-2.5 text-xs font-semibold text-white shadow-lg ${bg}`;
-      el.textContent = msg;
+      el.className = `toast-enter pointer-events-auto flex items-start gap-3 rounded-xl border border-[#D6D3D1] border-l-4 ${style.bar} px-4 py-3 text-sm font-semibold shadow-lg`;
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      el.innerHTML = `<span class="mt-0.5 inline-flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full ${style.iconBg} text-[11px] font-bold text-white">${style.icon}</span><span class="min-w-0 flex-1 ${style.text}"></span><button type="button" class="ml-1 flex-shrink-0 rounded p-0.5 text-[#6B7280] hover:bg-black/5 hover:text-[#111827]" aria-label="Dismiss notification"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>`;
+      el.querySelector("span:nth-child(2)").textContent = msg;
+      const close = () => { if (el.isConnected) el.remove(); };
+      el.querySelector("button").addEventListener("click", close);
       wrap.appendChild(el);
-      setTimeout(() => { el.remove(); }, 3400);
+      setTimeout(close, 4200);
     }
 
     // =========================================================================
@@ -1065,11 +1075,28 @@ import { createOperationsDashboard } from "./track2/dashboard.js";
     }
 
     function setLiveSummary(prefix, body, tone = "teal") {
-      renderLiveSummary(document, prefix, body, tone);
+      const bar = document.getElementById("liveSummaryBar");
+      const tones = {
+        teal:   { wrap: "border-l-[#0A5C5E] border-t-[#D7EDEA] bg-[#ECF7F5]", iconBg: "bg-[#0A5C5E]", strong: "text-[#0A5C5E]" },
+        amber:  { wrap: "border-l-[#B45309] border-t-[#FDE68A] bg-[#FFFBEB]", iconBg: "bg-[#B45309]", strong: "text-[#92400E]" },
+        orange: { wrap: "border-l-[#C84B11] border-t-[#FED7AA] bg-[#FFF7ED]", iconBg: "bg-[#C84B11]", strong: "text-[#9A3412]" },
+      };
+      const t = tones[tone] || tones.teal;
+      bar.className = `flex items-start gap-3 border-l-4 border-t px-4 py-3 text-sm font-medium text-[#1F2937] ${t.wrap}`;
+      bar.innerHTML = `<span class="mt-0.5 inline-flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full ${t.iconBg} text-[11px] font-bold text-white">i</span><p class="min-w-0 flex-1"><strong class="${t.strong}"></strong> </p>`;
+      bar.querySelector("strong").textContent = prefix;
+      bar.querySelector("p").append(document.createTextNode(body));
     }
 
     function updateScenarioPill(label, tone = "teal") {
-      renderScenarioPill(document, label, tone);
+      const pill = document.getElementById("scenarioPill");
+      const tones = {
+        teal:   "border-[#0A5C5E]/25 bg-[#D9EEEC] text-[#0A5C5E]",
+        amber:  "border-[#B45309]/30 bg-[#FEF3C7] text-[#92400E]",
+        orange: "border-[#C84B11]/30 bg-[#FED7AA] text-[#9A3412]",
+      };
+      pill.className = `rounded-full border px-3 py-1.5 text-xs font-bold tracking-wide ${tones[tone] || tones.teal}`;
+      pill.textContent = label;
     }
 
     // =========================================================================
@@ -1088,7 +1115,7 @@ import { createOperationsDashboard } from "./track2/dashboard.js";
 
       const plot = { left: 34, right: rect.width - 12, top: 26, bottom: rect.height - 26 };
       const y = value => plot.bottom - (Math.max(0, Math.min(4.5, value)) / 4.5) * (plot.bottom - plot.top);
-      ctx.font = '13px "DM Sans", sans-serif';
+      ctx.font = '16px "DM Sans", sans-serif';
       ctx.textAlign = "right";
       ctx.textBaseline = "middle";
       ctx.strokeStyle = "rgba(56,169,232,0.2)";
@@ -1171,11 +1198,11 @@ import { createOperationsDashboard } from "./track2/dashboard.js";
           animation: false,
           interaction: { mode: "index", intersect: false },
           scales: {
-            y: { min: 0, max: 4.5, grid: { color: "rgba(56,169,232,0.2)" }, ticks: { font: { size: 10 }, color: "#554C59" } },
-            x: { grid: { display: false }, ticks: { maxTicksLimit: 7, font: { size: 10 }, color: "#554C59" } }
+            y: { min: 0, max: 4.5, grid: { color: "rgba(56,169,232,0.2)" }, ticks: { font: { size: 13 }, color: "#554C59" } },
+            x: { grid: { display: false }, ticks: { maxTicksLimit: 7, font: { size: 13 }, color: "#554C59" } }
           },
           plugins: {
-            legend: { labels: { boxWidth: 12, font: { size: 11, weight: "600" }, color: "#252525" } }
+            legend: { labels: { boxWidth: 14, font: { size: 13, weight: "600" }, color: "#252525" } }
           }
         }
       });
